@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vaccine Custody Transfer Protocol - Architectural Diagrams</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --border: #334155;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+    }
+    header {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .diagram-wrapper {
+      background: #0b1120;
+      border-radius: 8px;
+      padding: 24px;
+      border: 1px solid #1e293b;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .badge {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .badge-blue { background: #38bdf8; }
+    .badge-emerald { background: #34d399; }
+    .badge-amber { background: #fbbf24; }
+    .badge-indigo { background: #818cf8; }
+    .badge-red { background: #f87171; }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Verifiable Offline Custody Transfer System</h1>
+      <p class="subtitle">FYP (COMP3025) · Supervisor: Dr Tan Chye Cheah · Student: Abdurrahman Bin Milhan (20590645)</p>
+    </header>
+
+    <!-- DIAGRAM 1: HIGH LEVEL SIMPLE WORKFLOW -->
+    <div class="card">
+      <h2 class="card-title">1. Simplified End-to-End System Flowchart</h2>
+      <p class="card-desc">An executive overview showing the four main phases of the vaccine custody lifecycle: online depot provisioning, dead-zone transit with cold-chain monitoring, peer-to-peer optical handshake, and cloud dispute audit.</p>
+      <div class="diagram-wrapper">
+        <pre class="mermaid">
+flowchart TD
+    classDef online fill:#0369a1,stroke:#38bdf8,stroke-width:2px,color:#ffffff;
+    classDef offline fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#ffffff;
+    classDef handshake fill:#065f46,stroke:#34d399,stroke-width:2px,color:#ffffff;
+    classDef alert fill:#991b1b,stroke:#f87171,stroke-width:2px,color:#ffffff;
+    classDef audit fill:#4338ca,stroke:#818cf8,stroke-width:2px,color:#ffffff;
+
+    subgraph P1 ["Phase 1: Online Provisioning (Central Depot)"]
+        A["Depot Cloud Backend"] -->|"Issue Device Certs & Assign Box Lease"| B["Driver App (Mobile SQLite)"]
+    end
+
+    subgraph P2 ["Phase 2: Offline Transit (Network Dead Zone)"]
+        B --> C["Driver Transports Vaccine Boxes"]
+        C --> D{"Log Temperature Reading"}
+        D -->|"2°C - 8°C"| E["Normal Log Committed to Hash Chain"]
+        D -->|"< 2°C or > 8°C"| F["Excursion Alert Flagged On-Device"]
+        E --> G["Arrival at Rural Clinic"]
+        F --> G
+    end
+
+    subgraph P3 ["Phase 3: 3-Way Optical QR Handshake (Air-Gapped)"]
+        G --> H["1. Clinic Shows Fresh Challenge QR (Nonce N_R)"]
+        H --> I["Driver Scans Challenge QR"]
+        I --> J["2. Driver Shows Signed Offer QR (Boxes + Temp + Sig_A)"]
+        J --> K["Clinic Scans & Validates Driver Cert + Signature"]
+        K --> L["3. Clinic Shows Countersigned Receipt QR (Sig_B)"]
+        L --> M["Driver Scans Receipt & Relinquishes Write Lease"]
+    end
+
+    subgraph P4 ["Phase 4: Cloud Reconnection & Audit (Signal Returns)"]
+        M --> N["Devices Sync Local Hash Chains via PowerSync"]
+        N --> O["Supabase / PostgreSQL Verification Engine"]
+        O --> P{"Fork or Double-Transfer Detected?"}
+        P -->|"No"| Q["Global Ledger Committed & Active Custodian Updated"]
+        P -->|"Yes"| R["Flagged as Dispute / Tamper Alert on Web Dashboard"]
+    end
+
+    class A,B online;
+    class C,E,G offline;
+    class D,F alert;
+    class H,I,J,K,L,M handshake;
+    class N,O,Q,R audit;
+        </pre>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="badge badge-blue"></div><div><strong>Blue:</strong> Online Cloud Provisioning</div></div>
+        <div class="legend-item"><div class="badge badge-emerald"></div><div><strong>Green:</strong> 3-Way Optical Handshake (Offline)</div></div>
+        <div class="legend-item"><div class="badge badge-red"></div><div><strong>Red:</strong> Thermal Excursions & Fork Disputes</div></div>
+        <div class="legend-item"><div class="badge badge-indigo"></div><div><strong>Indigo:</strong> Cloud Verification & Audit</div></div>
+      </div>
+    </div>
+
+    <!-- DIAGRAM 2: DETAILED SEQUENCE DIAGRAM -->
+    <div class="card">
+      <h2 class="card-title">2. Detailed 3-Way Signed QR Handshake Protocol</h2>
+      <p class="card-desc">Low-level cryptographic exchange between Clinic and Driver mobile applications in complete network dead zones, detailing payload fields, signatures, and Two Generals' failure mitigation.</p>
+      <div class="diagram-wrapper">
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Clinic as Clinic Device (Receiver B)
+    actor Driver as Driver Device (Sender A)
+    participant Cloud as Supabase / PowerSync Cloud
+
+    Note over Clinic,Driver: ZERO NETWORK CONNECTIVITY (Physical Air-Gap)
+
+    rect rgb(15, 23, 42)
+        Note over Clinic,Driver: STEP 1: Freshness Challenge (R -> S)
+        Clinic->>Clinic: Generate 16-byte cryptographically secure Nonce (N_R)
+        Clinic->>Driver: QR 1: Challenge { Nonce: N_R, ClinicID, KeyID_B, Ts_R }
+        Note over Driver: Driver Camera Scans QR 1<br/>- Validates Clinic Cert against Pinned CA<br/>- Binds session to Nonce N_R (Prevents Replay)
+    end
+
+    rect rgb(30, 41, 59)
+        Note over Clinic,Driver: STEP 2: Signed Custody Offer (S -> R)
+        Driver->>Driver: Pack Offer: TxID, [BoxIDs], TempReading, PrevHash_A, N_R<br/>Sign Ed25519 Sig_A over canonical CBOR
+        Driver->>Clinic: QR 2: Offer { Payload, Sig_A, KeyID_A }
+        Note over Clinic: Clinic Camera Scans QR 2<br/>- Validates Driver Cert & Role: Driver<br/>- Checks Nonce N_R == active session<br/>- Verifies Ed25519 Sig_A<br/>- Commits Offer to Local SQLite Ledger (Pre-committed)
+    end
+
+    rect rgb(15, 23, 42)
+        Note over Clinic,Driver: STEP 3: Countersigned Receipt (R -> S)
+        Clinic->>Clinic: Countersign: Sig_B(TxID || Sig_A || Ts_Receipt)
+        Clinic->>Driver: QR 3: Receipt { TxID, Ts_Receipt, Sig_B }
+        Note over Driver: Driver Camera Scans QR 3<br/>- Verifies Clinic Countersignature Sig_B<br/>- Relinquishes Single-Writer Lease locally<br/>- Updates Box State to TRANSFERRED
+    end
+
+    Note over Clinic,Driver: DEVICES RETURN TO NETWORK CONNECTIVITY
+
+    rect rgb(30, 58, 138)
+        Note over Clinic,Cloud: PHASE 4: Cloud Reconcile & Dispute Detection
+        Driver-->>Cloud: Upload Driver SQLite Ledger via PowerSync
+        Clinic-->>Cloud: Upload Clinic SQLite Ledger via PowerSync
+        Note over Cloud: Cloud Audit Engine:<br/>1. Verifies Ed25519 chains for Sig_A & Sig_B<br/>2. Resolves interrupted Step 3 if Driver died (Clinic proof wins)<br/>3. Detects forks (if Driver signed 2 offers for same Box ID)<br/>4. Feeds Admin Dashboard with merged box audit trail
+    end
+        </pre>
+      </div>
+    </div>
+
+    <footer>
+      Produced for COMP3025 Final Year Project · University of Nottingham Malaysia
+    </footer>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        darkMode: true,
+        background: '#0b1120',
+        primaryColor: '#38bdf8',
+        secondaryColor: '#34d399',
+        tertiaryColor: '#1e293b',
+        lineColor: '#64748b',
+        textColor: '#f8fafc',
+        mainBkg: '#1e293b',
+        nodeBorder: '#38bdf8'
+      }
+    });
+  </script>
+</body>
+</html>

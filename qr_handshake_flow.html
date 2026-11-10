@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-Step Optical QR Handshake Flow</title>
+<style>
+  :root {
+    --primary: #0b4f8a;
+    --navy: #1b365d;
+    --clinic-bg: #f0f6fc;
+    --clinic-border: #bbd2ec;
+    --driver-bg: #f2f9f2;
+    --driver-border: #bce3be;
+    --text: #24292f;
+    --gray: #57606a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f6f8fa;
+    color: var(--text);
+    margin: 0;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .container {
+    max-width: 900px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #d0d7de;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    padding: 32px 28px;
+    box-sizing: border-box;
+  }
+  h1 {
+    color: var(--primary);
+    font-size: 24px;
+    margin: 0 0 8px 0;
+    text-align: center;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--gray);
+    font-size: 14px;
+    margin: 0 0 28px 0;
+    line-height: 1.5;
+  }
+  .actors-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .actor-card {
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .actor-clinic {
+    background: var(--clinic-bg);
+    border: 1.5px solid var(--clinic-border);
+    color: var(--navy);
+  }
+  .actor-driver {
+    background: var(--driver-bg);
+    border: 1.5px solid var(--driver-border);
+    color: #1a6328;
+  }
+  .steps-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+  }
+  .step-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .card {
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    position: relative;
+  }
+  .card-clinic {
+    background: var(--clinic-bg);
+    border: 1px solid var(--clinic-border);
+  }
+  .card-driver {
+    background: var(--driver-bg);
+    border: 1px solid var(--driver-border);
+  }
+  .card-empty {
+    border: 1px dashed #d0d7de;
+    background: #fafbfc;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12.5px;
+  }
+  .step-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .badge-blue { background: #0b4f8a; color: #fff; }
+  .badge-green { background: #1a7f37; color: #fff; }
+  .badge-purple { background: #8250df; color: #fff; }
+
+  .card-title {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    color: #57606a;
+    font-size: 12px;
+  }
+
+  .arrow-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .arrow-icon {
+    font-size: 24px;
+    line-height: 1;
+    margin: 2px 0;
+  }
+  .arrow-right { color: #0b4f8a; }
+  .arrow-left { color: #1a7f37; }
+
+  .callout-bottom {
+    margin-top: 30px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    background: #fff8eb;
+    border: 1px solid #f2c779;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .callout-bottom strong {
+    color: #9a6700;
+  }
+  .img-container {
+    margin-top: 25px;
+    text-align: center;
+  }
+  .img-container img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #d0d7de;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>The 3-Step Optical QR Handshake</h1>
+  <p class="subtitle">Verifiable Peer-to-Peer Custody Handover in 100% Offline Network Dead Zones<br>
+  No Bluetooth or internet required — only smartphone camera viewfinders and screens.</p>
+
+  <div class="actors-header">
+    <div class="actor-card actor-clinic">
+      <span>🏥</span>
+      <div>Clinic Nurse <small style="display:block; font-weight:normal; font-size:12px; color:var(--gray)">Receiver & Auditor</small></div>
+    </div>
+    <div class="actor-card actor-driver">
+      <span>🚚</span>
+      <div>Delivery Driver <small style="display:block; font-weight:normal; font-size:12px; color:var(--gray)">Current Leaseholder & Sender</small></div>
+    </div>
+  </div>
+
+  <div class="steps-wrapper">
+    
+    <!-- STEP 1 -->
+    <div class="step-row">
+      <div class="card card-clinic">
+        <span class="step-badge badge-blue">Step 1: Challenge</span>
+        <div class="card-title">Displays QR Code 1</div>
+        <div>Generates a fresh 16-byte random token (<strong>Nonce</strong>) that expires in 60 seconds.</div>
+        <div class="card-desc" style="margin-top:6px;">🛡️ <em>Prevents Replay Attacks:</em> A screenshot from yesterday will be instantly rejected.</div>
+      </div>
+      <div class="arrow-box arrow-right">
+        <span>Scans QR 1</span>
+        <span class="arrow-icon">➡️</span>
+        <small style="color:var(--gray)">Optical</small>
+      </div>
+      <div class="card card-driver">
+        <div class="card-title">Driver Scans QR 1</div>
+        <div>Driver's camera reads the clinic's fresh challenge token.</div>
+        <div class="card-desc" style="margin-top:6px;">Confirms the transfer session is live and prevents timing spoofing.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-row">
+      <div class="card card-clinic">
+        <div class="card-title">Clinic Scans QR 2</div>
+        <div>Verifies driver's Ed25519 signature against pre-shared key.</div>
+        <div>Checks temperature reading is within <strong>+2°C to +8°C</strong>.</div>
+        <div class="card-desc" style="margin-top:6px; color:#1a7f37; font-weight:600;">✅ Pre-commits custody locally in SQLite.</div>
+      </div>
+      <div class="arrow-box arrow-left">
+        <small style="color:var(--gray)">Optical</small>
+        <span class="arrow-icon">⬅️</span>
+        <span>Scans QR 2</span>
+      </div>
+      <div class="card card-driver">
+        <span class="step-badge badge-green">Step 2: Signed Offer</span>
+        <div class="card-title">Displays QR Code 2</div>
+        <div>Bundles <strong>Carton IDs + Temperature Logs + Clinic Nonce</strong>.</div>
+        <div>Signs bundle mathematically with <strong>Driver Private Key (Ed25519)</strong>.</div>
+        <div class="card-desc" style="margin-top:6px;">🔒 <em>Binding Commitment:</em> Driver cannot deny offering this box.</div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-row">
+      <div class="card card-clinic">
+        <span class="step-badge badge-purple">Step 3: Signed Receipt</span>
+        <div class="card-title">Displays QR Code 3</div>
+        <div>Clinic countersigns over the driver's signed offer.</div>
+        <div class="card-desc" style="margin-top:6px;">Creates a permanent digital receipt proving the clinic accepted the carton.</div>
+      </div>
+      <div class="arrow-box arrow-right">
+        <span>Scans QR 3</span>
+        <span class="arrow-icon">➡️</span>
+        <small style="color:var(--gray)">Optical</small>
+      </div>
+      <div class="card card-driver">
+        <div class="card-title">Driver Scans QR 3</div>
+        <div>Driver verifies clinic's countersignature and safely releases write lease.</div>
+        <div class="card-desc" style="margin-top:6px; color:#1a7f37; font-weight:600;">🎉 Handover 100% complete! Custody transferred.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout-bottom">
+    <strong>💡 What if the driver's phone battery dies right after Step 2? (The Two Generals' Problem):</strong><br>
+    In standard systems, a dead battery causes a deadlock where neither party knows who owns the box. In this design, <strong>Step 2 already holds the driver's permanent, unforgeable promise to transfer</strong>. The clinic has already scanned it. Even if the driver's phone shuts down, when both phones reconnect to cellular internet later, the cloud server automatically reconciles and approves the transfer without needing human intervention!
+  </div>
+
+  <div class="img-container">
+    <p style="font-size:12px; color:var(--gray); margin-bottom:8px;">High-Resolution Rendered Schematic (Embedded Image):</p>
+    <img src="qr_handshake_flowchart.png" alt="QR Handshake Flowchart">
+  </div>
+</div>
+
+</body>
+</html>

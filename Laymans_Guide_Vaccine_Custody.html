@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Layman's Guide to Vaccine Custody Transfer</title>
+  <!-- Mermaid for clean, automatic diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        page-break-inside: avoid;
+        margin-bottom: 24px !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+    }
+
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --border: #e2e8f0;
+      --highlight: #f0fdf4;
+      --highlight-border: #86efac;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 36px 32px;
+      border-radius: 16px;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+    }
+
+    .header-banner h1 {
+      font-size: 26px;
+      margin: 0 0 10px 0;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .header-banner p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .header-banner .badge-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 0;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      margin-top: -6px;
+    }
+
+    .term {
+      color: #0369a1;
+      font-weight: 600;
+      background: #f0f9ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #bae6fd;
+    }
+
+    .parenthesis-explain {
+      color: #047857;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .diagram-container {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .grid-actors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .actor-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .actor-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .actor-desc {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .step-box {
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .step-number {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 4px 0 8px 0;
+    }
+
+    .callout {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+      font-size: 13.5px;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+
+    .print-button {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .print-button:hover {
+      background: #0369a1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="no-print" style="text-align: right;">
+      <button class="print-button" onclick="window.print()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0v4h12v-4M6 14h.01M18 14h.01"></path></svg>
+        Save / Print as PDF
+      </button>
+    </div>
+
+    <!-- BANNER -->
+    <div class="header-banner">
+      <h1>Verifiable Offline Vaccine Custody Transfer</h1>
+      <p><strong>A Plain-English Architectural Guide for Supervisors & Stakeholders</strong></p>
+      <p>Final Year Project (COMP3025) · University of Nottingham Malaysia</p>
+      <p>Student: <strong>Abdurrahman Bin Milhan (20590645)</strong> · Supervisor: <strong>Dr Tan Chye Cheah</strong></p>
+      <div class="badge-bar">
+        <span class="badge-pill">Zero Connectivity Handshake</span>
+        <span class="badge-pill">Single-Writer Lease (No CRDTs)</span>
+        <span class="badge-pill">Ed25519 Cryptography</span>
+        <span class="badge-pill">Cold-Chain Excursion Rules</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: THE CORE IDEA IN SIMPLE WORDS -->
+    <div class="card">
+      <h2 class="card-title">1. What Problem Does This Project Solve? (The 30-Second Summary)</h2>
+      <p>
+        Vaccines spoil if they get too warm (above 8°C) or freeze (below 2°C). When vaccines are delivered to remote rural clinics in deep jungles or rural areas, there is often <strong>zero cellular coverage and no internet</strong> <span class="parenthesis-explain">(known as a network dead zone or air-gapped environment)</span>.
+      </p>
+      <p>
+        Today, doctors in those clinics have no way of knowing:
+      </p>
+      <ul>
+        <li>Who previously held this vaccine box?</li>
+        <li>Did the driver let the vaccine get too hot or accidentally freeze along the road?</li>
+      </ul>
+      <p>
+        This project creates an <strong>offline-first mobile app</strong> <span class="parenthesis-explain">(an app that works 100% without internet)</span> that lets a Driver and a Clinic prove ownership and hand over custody using a <strong>3-step QR code handshake</strong> <span class="parenthesis-explain">(two phones pointing cameras at each other's screens)</span>. Everything is locked using mathematical signatures, and when phones get internet later, the cloud verifies the whole story.
+      </p>
+    </div>
+
+    <!-- SECTION 2: WHO ARE THE PLAYERS? (ACTORS) -->
+    <div class="card">
+      <h2 class="card-title">2. The 4 System Actors (Who Is Involved?)</h2>
+      <p class="card-subtitle">Every participant has a strict role guaranteed by digital math, not a user interface switch.</p>
+
+      <div class="grid-actors">
+        <div class="actor-box">
+          <div class="actor-title">🚚 1. The Driver (Sender)</div>
+          <div class="actor-desc">
+            The person driving the transport truck. Operates the mobile app in <strong>Driver Mode</strong>. Holds the physical box and has the temporary exclusive right <span class="parenthesis-explain">(single-writer lease)</span> to log temperature checks. Shows the box offer QR code to the clinic.
+          </div>
+        </div>
+
+        <div class="actor-box">
+          <div class="actor-title">🏥 2. The Clinic Nurse / Staff (Receiver)</div>
+          <div class="actor-desc">
+            The health worker at the remote clinic. Operates the mobile app in <strong>Clinic Mode</strong>. Starts the transfer by showing a fresh challenge QR code, verifies the driver's temperature logs, takes digital ownership of the box, and provides a signed digital receipt.
+          </div>
+        </div>
+
+        <div class="actor-box">
+          <div class="actor-title">☁️ 3. The Cloud Backend (Supabase & CA)</div>
+          <div class="actor-desc">
+            The central automated server. Houses the <strong>Certificate Authority</strong> <span class="parenthesis-explain">(the trusted central digital ID issuer)</span> and PostgreSQL database. When phones get signal back, it checks every signature and verifies that the driver didn't cheat.
+          </div>
+        </div>
+
+        <div class="actor-box">
+          <div class="actor-title">🖥️ 4. The Health Administrator (Auditor)</div>
+          <div class="actor-desc">
+            The supervisor sitting at headquarters. Looks at a <strong>Web Admin Dashboard</strong> <span class="parenthesis-explain">(a browser website)</span> to see a map of all vaccine boxes, inspect temperature spikes, and receive alarms if anyone tried to fake a handover.
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;" class="actor-box">
+        <div class="actor-title">💻 (+1 Testing Tool) The Virtual Browser Peer</div>
+        <div class="actor-desc">
+          A test simulator running inside a Mac computer's browser using its webcam and screen. It acts like a second phone so the developer can test scanning real QR codes without having to buy or borrow two phones every single day.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: SIMPLIFIED VISUAL FLOWCHART -->
+    <div class="card page-break">
+      <h2 class="card-title">3. Simplified End-to-End Flowchart (The 4 Phases)</h2>
+      <p class="card-subtitle">How a vaccine box travels from the depot, through dead zones, to the clinic, and finally into the cloud.</p>
+
+      <div class="diagram-container">
+        <pre class="mermaid">
+flowchart TD
+    %% Phase 1
+    subgraph P1 ["Phase 1: Morning at Depot (Online With Internet)"]
+        A["Depot Server (Central Authority)"] -->|"Issues digital passports (Certificates) & box leases"| B["Driver Phone (Local Database)"]
+    end
+
+    %% Phase 2
+    subgraph P2 ["Phase 2: Driving in the Jungle (Zero Internet Dead Zone)"]
+        B --> C["Driver Transports Vaccine Boxes"]
+        C --> D{"Check Temperature"}
+        D -->|"Safe (2°C - 8°C)"| E["Log saved to phone's private ledger"]
+        D -->|"Unsafe (< 2°C or > 8°C)"| F["Phone triggers Red Excursion Alarm!"]
+        E --> G["Arrives at Remote Clinic"]
+        F --> G
+    end
+
+    %% Phase 3
+    subgraph P3 ["Phase 3: Handover at Clinic (Air-Gapped QR Scan)"]
+        G --> H["1. Clinic shows fresh Challenge QR (Nonce)"]
+        H --> I["Driver scans Clinic's QR"]
+        I --> J["2. Driver shows Signed Offer QR (Boxes + Temp)"]
+        J --> K["Clinic scans Offer & verifies Driver signature"]
+        K --> L["3. Clinic shows Signed Receipt QR"]
+        L --> M["Driver scans Receipt & gives up custody"]
+    end
+
+    %% Phase 4
+    subgraph P4 ["Phase 4: Return to City (Internet Reconnected)"]
+        M --> N["Both phones sync to Cloud via PowerSync"]
+        N --> O["Cloud Server verifies every signature"]
+        O --> P{"Did Driver try to give the same box to 2 clinics?"}
+        P -->|"No (Legitimate)"| Q["Box history finalized & verified"]
+        P -->|"Yes (Cheating / Fork)"| R["Flagged as Fraud Dispute on Dashboard!"]
+    end
+
+    style P1 fill:#eff6ff,stroke:#3b82f6,stroke-width:2px;
+    style P2 fill:#f8fafc,stroke:#64748b,stroke-width:2px;
+    style P3 fill:#f0fdf4,stroke:#22c55e,stroke-width:2px;
+    style P4 fill:#faf5ff,stroke:#a855f7,stroke-width:2px;
+        </pre>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">💡 Why No CRDTs? (The Single-Writer Lease Model)</div>
+        Most offline apps use complicated algorithms called <span class="term">CRDTs</span> <span class="parenthesis-explain">(Conflict-free Replicated Data Types, used when two people edit Google Docs offline at the same time)</span>. But a physical vaccine box cannot be in two trucks at once! Therefore, we use a <span class="term">Single-Writer Lease</span> <span class="parenthesis-explain">(a digital rule that only the person holding the physical box has the right to sign for it)</span>. This keeps the software simple, super fast, and free of merge conflicts.
+      </div>
+    </div>
+
+    <!-- SECTION 4: THE 3-WAY QR HANDSHAKE EXPLAINED -->
+    <div class="card page-break">
+      <h2 class="card-title">4. The 3-Way Optical QR Handshake (The Secret Sauce)</h2>
+      <p class="card-subtitle">Why does it take three QR scans to hand over a box? Here is what happens in under 5 seconds.</p>
+
+      <div class="diagram-container">
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Clinic as Clinic Phone (Receiver)
+    actor Driver as Driver Phone (Sender)
+    participant Cloud as Cloud Server (Later)
+
+    Note over Clinic,Driver: IN NETWORK DEAD ZONE (No WiFi, No Cellular)
+
+    rect rgb(239, 246, 255)
+        Note over Clinic,Driver: STEP 1: Challenge (Clinic -> Driver)
+        Clinic->>Clinic: Creates fresh 16-byte random number (Nonce)
+        Clinic->>Driver: Shows QR 1 on screen
+        Note over Driver: Driver scans QR 1 with camera.<br/>Locks this session to the Clinic's random number.<br/>Prevents old screenshot attacks (Replay defense).
+    end
+
+    rect rgb(240, 253, 244)
+        Note over Clinic,Driver: STEP 2: Signed Offer (Driver -> Clinic)
+        Driver->>Driver: Bundles Box IDs + Temperature + Clinic's Nonce.<br/>Signs everything with Driver's Private Key (Ed25519).
+        Driver->>Clinic: Shows QR 2 on screen
+        Note over Clinic: Clinic scans QR 2 with camera.<br/>1. Verifies Driver's digital signature.<br/>2. Checks temperature was kept between 2°C - 8°C.<br/>3. Pre-commits box ownership to Clinic ledger.
+    end
+
+    rect rgb(254, 243, 199)
+        Note over Clinic,Driver: STEP 3: Signed Receipt (Clinic -> Driver)
+        Clinic->>Clinic: Signs a digital receipt confirming acceptance.
+        Clinic->>Driver: Shows QR 3 on screen
+        Note over Driver: Driver scans QR 3 with camera.<br/>Driver has legal proof Clinic received the box.<br/>Driver releases ownership lease on phone.
+    end
+
+    Note over Clinic,Driver: HOURS LATER: PHONES RETURN TO CELL SERVICE
+
+    rect rgb(250, 245, 255)
+        Driver-->>Cloud: Uploads trip history
+        Clinic-->>Cloud: Uploads received boxes
+        Note over Cloud: Cloud verifies all cryptographic signatures.<br/>If Driver's battery died at Step 3, Cloud settles in favor of Clinic!
+    end
+        </pre>
+      </div>
+
+      <!-- STEP BREAKDOWN WITH TERMS IN PARENTHESES -->
+      <div class="step-box">
+        <div class="step-number">Step 1</div>
+        <div class="step-title">The Challenge: Clinic Proves "I am Ready Right Now"</div>
+        <p>
+          The Clinic generates a <span class="term">Nonce</span> <span class="parenthesis-explain">(a random number used once that expires immediately)</span> and displays <strong>QR 1</strong>. The Driver scans it.
+        </p>
+        <p>
+          <strong>Why this is critical:</strong> It stops a <span class="term">Replay Attack</span> <span class="parenthesis-explain">(an attack where a thief takes a screenshot of last week's QR code and tries to use it again)</span>. Because the driver is forced to include this brand-new random number in the next step, old screenshots are automatically rejected!
+        </p>
+      </div>
+
+      <div class="step-box">
+        <div class="step-number">Step 2</div>
+        <div class="step-title">The Signed Offer: Driver Hands Over the Box Cryptographically</div>
+        <p>
+          The Driver's phone bundles the <span class="term">Box IDs</span> <span class="parenthesis-explain">(unique 128-bit carton barcodes called UUIDv4)</span>, the latest <span class="term">Temperature Reading</span>, and the Clinic's random number. It signs this package using an <span class="term">Ed25519 Digital Signature</span> <span class="parenthesis-explain">(an unforgeable mathematical stamp created with the driver's secret private key)</span> and displays <strong>QR 2</strong>. The Clinic scans it.
+        </p>
+        <p>
+          The clinic's app instantly checks if the driver's digital signature is valid and confirms the temperature was between 2°C and 8°C.
+        </p>
+      </div>
+
+      <div class="step-box">
+        <div class="step-number">Step 3</div>
+        <div class="step-title">The Countersigned Receipt: Clinic Gives Driver an Unforgeable IOU</div>
+        <p>
+          The Clinic signs a <span class="term">Countersignature</span> <span class="parenthesis-explain">(a second mathematical signature signed over the driver's signature)</span> and displays <strong>QR 3</strong>. The Driver scans it.
+        </p>
+        <p>
+          The driver now holds mathematical proof that the clinic accepted the carton, and the driver's app marks the box as transferred.
+        </p>
+      </div>
+
+      <div class="callout" style="background: #fef2f2; border-color: #ef4444;">
+        <div class="callout-title" style="color: #991b1b;">⚠️ What If the Driver's Phone Battery Dies at Step 3? (The Two Generals' Problem)</div>
+        <p style="color: #7f1d1d; margin: 0;">
+          This is a famous computer science problem called the <span class="term">Two Generals' Problem</span> <span class="parenthesis-explain">(a puzzle where two messengers cannot be 100% sure the last acknowledgment arrived over an imperfect connection)</span>.
+          <br><br>
+          <strong>Our Solution:</strong> In our system, Step 2 already holds the driver's permanent, signed promise to transfer. The clinic has already scanned it. If the driver's battery dies before scanning QR 3, the driver's phone says <em>"Transfer Pending"</em>. When both phones get internet later, the cloud server sees the clinic's valid proof and automatically approves the transfer without needing humans to intervene!
+        </p>
+      </div>
+    </div>
+
+    <!-- SECTION 5: COMPLETE GLOSSARY (ALL TERMS IN PARENTHESES) -->
+    <div class="card page-break">
+      <h2 class="card-title">5. Comprehensive Glossary: Every Technical Term Explained</h2>
+      <p class="card-subtitle">Every single technical buzzword from the diagrams, broken down into plain English.</p>
+
+      <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+        <thead>
+          <tr style="background: #f1f5f9; text-align: left; border-bottom: 2px solid #cbd5e1;">
+            <th style="padding: 10px; width: 30%;">Technical Term</th>
+            <th style="padding: 10px;">Plain-English Meaning (What it actually means)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 10px;"><strong>Single-Writer Custody Lease</strong></td>
+            <td style="padding: 10px;">A distributed systems rule <span class="parenthesis-explain">(an agreed-upon rule that at any second, only one person has the digital key to write logs for a specific vaccine box)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <td style="padding: 10px;"><strong>Ed25519 Digital Signature</strong></td>
+            <td style="padding: 10px;">A modern mathematical signature algorithm <span class="parenthesis-explain">(an ultra-secure, tiny digital fingerprint created by a phone's private key that proves nobody changed a single letter in the message)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 10px;"><strong>Nonce (N_R)</strong></td>
+            <td style="padding: 10px;">A cryptographic random number <span class="parenthesis-explain">(stands for "Number used ONCE", a random string generated on the spot so old QR screenshots cannot be reused)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <td style="padding: 10px;"><strong>Thermal Excursion (2–8°C)</strong></td>
+            <td style="padding: 10px;">A temperature violation <span class="parenthesis-explain">(an event where medicine gets damaged because it dropped below 2°C and froze, or climbed above 8°C and got too warm)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 10px;"><strong>Append-Only Hash Chain</strong></td>
+            <td style="padding: 10px;">A local ledger structure <span class="parenthesis-explain">(a digital notebook where old pages can never be deleted or modified, and every new line includes a mathematical link to the previous line so any cheating is instantly exposed)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <td style="padding: 10px;"><strong>CBOR & Base45 Encoding</strong></td>
+            <td style="padding: 10px;">Compact data formats <span class="parenthesis-explain">(CBOR squashes text into small binary bytes, and Base45 turns bytes into letters that QR codes can scan in less than half a second)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 10px;"><strong>Certificate Authority (CA)</strong></td>
+            <td style="padding: 10px;">A trusted digital passport office <span class="parenthesis-explain">(the main server that checks a worker's identity before they leave headquarters and gives them a digital certificate proving their official job role)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <td style="padding: 10px;"><strong>PowerSync & SQLite</strong></td>
+            <td style="padding: 10px;">Offline database & sync bridge <span class="parenthesis-explain">(SQLite is a database inside the phone, and PowerSync is an automated background engine that quietly uploads changes when cell coverage returns)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 10px;"><strong>Fork / Double-Transfer</strong></td>
+            <td style="padding: 10px;">A digital fraud attempt <span class="parenthesis-explain">(the offline equivalent of spending the same dollar twice: a dishonest driver trying to transfer the same box to Clinic A and Clinic B while offline)</span>.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+            <td style="padding: 10px;"><strong>Hardware Clock Drift</strong></td>
+            <td style="padding: 10px;">Internal phone clock errors <span class="parenthesis-explain">(when mobile phones stay disconnected from time servers for weeks, their internal clocks drift by minutes or hours; our protocol uses nonces so clock errors do not break handovers)</span>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 6: QUICK SUPERVISOR Q&A -->
+    <div class="card page-break">
+      <h2 class="card-title">6. Supervisor Defense Cheat-Sheet (How to Answer Dr. Tan)</h2>
+      <p class="card-subtitle">If your supervisor asks these common questions, here is how you explain your choices with complete clarity.</p>
+
+      <div style="margin-bottom: 18px;">
+        <p style="font-weight: 700; color: #0369a1; margin-bottom: 4px;">Q1: "Why use QR codes instead of Bluetooth (BLE) or NFC?"</p>
+        <p style="margin: 0; font-size: 13.5px; color: #334155;">
+          <strong>Your Answer:</strong> "Bluetooth and NFC require device pairing, Bluetooth often gets blocked or scrambled by metal and insulated cold boxes, and iOS and Android handle background radio permissions differently. QR codes work instantly on every smartphone camera, provide an air-gapped optical channel, and give two humans visible confirmation on screen."
+        </p>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <p style="font-weight: 700; color: #0369a1; margin-bottom: 4px;">Q2: "Why not use a Blockchain like Ethereum or Hyperledger?"</p>
+        <p style="margin: 0; font-size: 13.5px; color: #334155;">
+          <strong>Your Answer:</strong> "Blockchains require continuous network connections to reach consensus (agreement between nodes). In rural dead zones with no signal, blockchain nodes cannot talk to each other. Running blockchain miners on phones would also drain the battery. Instead, we use an append-only hash chain on the phone, and let the cloud server verify the history when phones return to the city."
+        </p>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <p style="font-weight: 700; color: #0369a1; margin-bottom: 4px;">Q3: "How do you stop a driver from claiming they handed over a box when they didn't?"</p>
+        <p style="margin: 0; font-size: 13.5px; color: #334155;">
+          <strong>Your Answer:</strong> "Because of Step 3 in the handshake. The clinic creates an Ed25519 digital signature on a receipt that only the clinic's private key can make. Without scanning that receipt, the driver's phone cannot prove the transfer happened."
+        </p>
+      </div>
+
+      <div>
+        <p style="font-weight: 700; color: #0369a1; margin-bottom: 4px;">Q4: "Are you building IoT hardware sensors for temperature?"</p>
+        <p style="margin: 0; font-size: 13.5px; color: #334155;">
+          <strong>Your Answer:</strong> "Hardware sensors are explicitly out of scope to prevent hardware procurement and soldering delays. We simulate calibrated digital thermometers in software and test manual entry with strict excursion rules (2–8°C). Every log records provenance metadata so real Bluetooth or USB sensors can be plugged in later."
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 20px;">
+      Final Year Project COMP3025 · School of Computer Science · University of Nottingham Malaysia
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      themeVariables: {
+        fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif',
+        fontSize: '13px'
+      }
+    });
+  </script>
+</body>
+</html>

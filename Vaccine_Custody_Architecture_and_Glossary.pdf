@@ -1,0 +1,624 @@
+%PDF-1.4
+%Äåòåë§ó ĞÄÆ
+1 0 obj
+<< /Pages 2 0 R /Type /Catalog >>
+endobj
+2 0 obj
+<< /Count 5 /Kids [ 3 0 R 4 0 R 5 0 R 6 0 R 7 0 R ] /Type /Pages >>
+endobj
+8 0 obj
+<< /Encoding /WinAnsiEncoding /BaseFont /Helvetica /Subtype /Type1 /Type /Font
+>>
+endobj
+9 0 obj
+<< /Encoding /WinAnsiEncoding /BaseFont /Helvetica-Bold /Subtype /Type1 /Type
+/Font >>
+endobj
+10 0 obj
+<< /Encoding /WinAnsiEncoding /BaseFont /Helvetica-Oblique /Subtype /Type1
+/Type /Font >>
+endobj
+3 0 obj
+<< /Annots 11 0 R /Resources << /Font << /F3 10 0 R /F2 9 0 R /F1 8 0 R >>
+>> /Contents 12 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 2 0 R /Type /Page
+>>
+endobj
+12 0 obj
+<< /Length 4884 >> 
+stream
+0.080 0.200 0.380 rg
+0.00 831.89 595.28 10.00 re f
+0.850 0.880 0.920 RG
+0.75 w
+40.00 801.89 m 555.28 801.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 807.89 Td (COMP3025 FYP · Offline Vaccine Custody Transfer via Signed QR Handshakes) Tj ET
+BT /F1 8 Tf 430.28 807.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 42.00 m 555.28 42.00 l S
+BT /F1 8 Tf 40.00 30.00 Td (Abdurrahman Bin Milhan \(20590645\) · University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 515.28 30.00 Td (Page 1) Tj ET
+0.960 0.970 0.990 rg
+40.00 700.00 515.00 85.00 re f
+0.200 0.400 0.700 RG
+2.00 w
+40.00 700.00 m 40.00 785.00 l S
+0.080 0.200 0.380 rg
+BT /F2 18 Tf 55.00 762.00 Td (Final Year Project Technical Dossier) Tj ET
+0.200 0.300 0.450 rg
+BT /F2 12 Tf 55.00 744.00 Td (Verifiable Offline Custody Transfer for Vaccine Cold-Chain Logistics) Tj ET
+0.400 0.450 0.550 rg
+BT /F3 10 Tf 55.00 728.00 Td (via Signed QR-Code Handshakes: An Offline-First Mobile System) Tj ET
+BT /F1 9 Tf 55.00 712.00 Td (Student: Abdurrahman Bin Milhan \(20590645\)  |  Supervisor: Dr Tan Chye Cheah) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 665.00 Td (1. Executive Overview & Design Paradigm) Tj ET
+0.080 0.200 0.380 RG
+1.00 w
+40.00 660.00 m 290.00 660.00 l S
+0.200 0.250 0.350 rg
+BT /F1 9 Tf 40.00 643.00 Td (This project engineers an offline-first mobile system guaranteeing mathematical proof of vaccine custody transfer) Tj ET
+BT /F1 9 Tf 40.00 630.00 Td (and temperature integrity across network dead zones \(rural transit corridors and clinics lacking cellular connectivity\).) Tj ET
+BT /F1 9 Tf 40.00 617.00 Td (Rather than relying on continuous connectivity or multi-master eventual consistency \(CRDTs\), the architecture) Tj ET
+BT /F1 9 Tf 40.00 604.00 Td (implements a single-writer custody lease model transferred via an air-gapped 3-way signed QR-code handshake.) Tj ET
+BT /F1 9 Tf 40.00 591.00 Td (Signatures adhere to Ed25519 cryptography, binary CBOR serialization, and Base45 encoding \(EU DCC design\).) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 568.00 Td (2. System Actors Breakdown) Tj ET
+40.00 563.00 m 210.00 563.00 l S
+0.970 0.980 1.000 rg
+40.00 514.00 515.00 48.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 514.00 515.00 48.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 48.00 550.00 Td (Actor 1: Driver \(Mobile Sender\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 48.00 536.00 Td (Operates the mobile app in Driver Mode over an offline local SQLite database. Transports physical vaccine cartons,) Tj ET
+BT /F1 8.5 Tf 48.00 524.00 Td (records thermal checkpoints, scans the Clinic's challenge, and presents the cryptographically signed offer QR.) Tj ET
+0.970 0.980 1.000 rg
+40.00 460.00 515.00 48.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 460.00 515.00 48.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 48.00 496.00 Td (Actor 2: Clinic Staff / Nurse \(Mobile Receiver\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 48.00 482.00 Td (Operates the mobile app in Clinic Mode at rural health facilities. Initiates custody exchanges with a fresh nonce challenge,) Tj ET
+BT /F1 8.5 Tf 48.00 470.00 Td (verifies driver credentials and thermal compliance, commits the handover, and returns a countersigned receipt QR.) Tj ET
+0.970 0.980 1.000 rg
+40.00 406.00 515.00 48.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 406.00 515.00 48.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 48.00 442.00 Td (Actor 3: Cloud Backend & Trust Authority \(Supabase / PostgreSQL / CA\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 48.00 428.00 Td (The central infrastructure that provisions short-lived device certificates while devices are online, synchronizes local) Tj ET
+BT /F1 8.5 Tf 48.00 416.00 Td (SQLite hash-chains via PowerSync upon reconnection, verifies Ed25519 signature chains, and detects offline forks.) Tj ET
+0.970 0.980 1.000 rg
+40.00 352.00 515.00 48.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 352.00 515.00 48.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 48.00 388.00 Td (Actor 4: Cold-Chain Administrator / Auditor \(Web Dashboard\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 48.00 374.00 Td (Central health supervisor who monitors fleet status via a browser dashboard. Inspects end-to-end box audit logs,) Tj ET
+BT /F1 8.5 Tf 48.00 362.00 Td (receives real-time alerts on cold-chain excursions \(< 2 deg C or > 8 deg C\), and reviews quarantined dispute forks.) Tj ET
+0.970 0.980 1.000 rg
+40.00 298.00 515.00 48.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 298.00 515.00 48.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 48.00 334.00 Td (Evaluation Actor: Virtual Browser Peer \(Automated Test Harness\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 48.00 320.00 Td (A browser-based virtual peer executing the identical TypeScript protocol library on a Mac \(using webcam & screen\).) Tj ET
+BT /F1 8.5 Tf 48.00 308.00 Td (Enables physical optical QR loop testing during single-device development before deploying dual physical handsets.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Resources << /Font << /F3 10 0 R /F2 9 0 R /F1 8 0 R >> >> /Contents 13 0 R
+/MediaBox [ 0 0 595.28 841.89 ] /Parent 2 0 R /Type /Page >>
+endobj
+13 0 obj
+<< /Length 5907 >> 
+stream
+0.080 0.200 0.380 rg
+0.00 831.89 595.28 10.00 re f
+0.850 0.880 0.920 RG
+0.75 w
+40.00 801.89 m 555.28 801.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 807.89 Td (COMP3025 FYP · Offline Vaccine Custody Transfer via Signed QR Handshakes) Tj ET
+BT /F1 8 Tf 430.28 807.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 42.00 m 555.28 42.00 l S
+BT /F1 8 Tf 40.00 30.00 Td (Abdurrahman Bin Milhan \(20590645\) · University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 515.28 30.00 Td (Page 2) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 14 Tf 40.00 765.00 Td (3. End-to-End System Process Architecture) Tj ET
+0.080 0.200 0.380 RG
+1.00 w
+40.00 758.00 m 320.00 758.00 l S
+0.350 0.400 0.480 rg
+BT /F1 9 Tf 40.00 742.00 Td (High-level flowchart representing data state transitions from central depot provisioning to cloud audit reconciliation.) Tj ET
+0.050 0.350 0.600 rg
+40.00 693.00 515.00 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 48.00 700.00 Td (PHASE 1: ONLINE PROVISIONING \(Central Depot - Network Connected\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 633.00 515.00 60.00 re f
+0.820 0.850 0.900 RG
+0.50 w
+40.00 633.00 515.00 60.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 52.00 677.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 677.00 Td (1. Certificate Authority \(CA\) issues short-lived device certificates binding public keys to authorized roles.) Tj ET
+BT /F2 9 Tf 52.00 663.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 663.00 Td (2. Depot assigns vaccine Box IDs \(UUIDv4\) and initializes Single-Writer Custody Lease to the Driver.) Tj ET
+BT /F2 9 Tf 52.00 649.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 649.00 Td (3. Initial ledger state and active public key registries sync to Driver's local SQLite database via PowerSync.) Tj ET
+0.600 0.650 0.750 RG
+1.20 w
+297.00 633.00 m 297.00 623.00 l S
+297.00 623.00 m 293.00 627.00 l S
+297.00 623.00 m 301.00 627.00 l S
+0.300 0.350 0.420 rg
+40.00 588.00 515.00 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 48.00 595.00 Td (PHASE 2: OFFLINE TRANSIT & COLD-CHAIN LOGGING \(Dead Zone Corridor - Zero Connectivity\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 528.00 515.00 60.00 re f
+0.820 0.850 0.900 RG
+0.50 w
+40.00 528.00 515.00 60.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 52.00 572.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 572.00 Td (1. Driver holds sole cryptographic lease to record events for assigned vaccine boxes.) Tj ET
+BT /F2 9 Tf 52.00 558.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 558.00 Td (2. Temperature checkpoints logged periodically via calibrated digital thermometer simulator.) Tj ET
+BT /F2 9 Tf 52.00 544.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 544.00 Td (3. On-device thermal engine flags warnings if readings breach 2-8 deg C; appends records to local SQLite hash-chain.) Tj ET
+0.600 0.650 0.750 RG
+1.20 w
+297.00 528.00 m 297.00 518.00 l S
+297.00 518.00 m 293.00 522.00 l S
+297.00 518.00 m 301.00 522.00 l S
+0.050 0.500 0.350 rg
+40.00 483.00 515.00 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 48.00 490.00 Td (PHASE 3: THE 3-WAY OPTICAL QR HANDSHAKE \(Remote Clinic Handover - Air-Gapped\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 423.00 515.00 60.00 re f
+0.820 0.850 0.900 RG
+0.50 w
+40.00 423.00 515.00 60.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 52.00 467.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 467.00 Td (Step 1 \(Challenge\): Clinic displays QR with fresh 16-byte Nonce \(N_R\) + ClinicID -> Driver scans.) Tj ET
+BT /F2 9 Tf 52.00 453.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 453.00 Td (Step 2 \(Offer\): Driver displays QR with BoxIDs + Temp + N_R + Ed25519 Sig_A -> Clinic scans & pre-commits.) Tj ET
+BT /F2 9 Tf 52.00 439.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 439.00 Td (Step 3 \(Receipt\): Clinic displays countersigned QR with Ed25519 Sig_B -> Driver scans & releases custody lease.) Tj ET
+0.600 0.650 0.750 RG
+1.20 w
+297.00 423.00 m 297.00 413.00 l S
+297.00 413.00 m 293.00 417.00 l S
+297.00 413.00 m 301.00 417.00 l S
+0.350 0.200 0.600 rg
+40.00 378.00 515.00 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 48.00 385.00 Td (PHASE 4: CLOUD RECONNECTION, FORK DETECTION & AUDIT \(Return to Network\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 318.00 515.00 60.00 re f
+0.820 0.850 0.900 RG
+0.50 w
+40.00 318.00 515.00 60.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 52.00 362.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 362.00 Td (1. Both devices upload hash-chained SQLite ledgers asynchronously to Supabase via PowerSync.) Tj ET
+BT /F2 9 Tf 52.00 348.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 348.00 Td (2. Backend verifies Ed25519 signature chains and reconciles interrupted transfers \(Clinic proof wins\).) Tj ET
+BT /F2 9 Tf 52.00 334.00 Td (-) Tj ET
+BT /F1 8.5 Tf 62.00 334.00 Td (3. Double-transfer attempts \(signing 2 offers for same box offline\) detected as forks and quarantined as Disputes.) Tj ET
+0.940 0.970 1.000 rg
+40.00 240.00 515.00 55.00 re f
+0.400 0.650 0.900 RG
+0.75 w
+40.00 240.00 515.00 55.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 48.00 280.00 Td (Key Architectural Invariant: Single-Writer Lease vs. CRDTs) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 48.00 266.00 Td (Because physical vaccine boxes exist in exactly one location at any moment, custody is modeled as an exclusive single-writer) Tj ET
+BT /F1 8.5 Tf 48.00 254.00 Td (lease. This entirely avoids multi-master write conflicts without requiring CRDTs, reducing the problem to detecting forks.) Tj ET
+0.950 0.990 0.950 rg
+40.00 160.00 515.00 65.00 re f
+0.300 0.700 0.400 RG
+0.75 w
+40.00 160.00 515.00 65.00 re S
+0.050 0.450 0.200 rg
+BT /F2 9.5 Tf 48.00 210.00 Td (Summary of Physical Optical Camera Exchange \(150 - 600 Bytes Payload\)) Tj ET
+0.200 0.300 0.250 rg
+BT /F1 8.5 Tf 48.00 196.00 Td ([Clinic Screen] Challenge QR  -->  \(Driver Scans: Captures Nonce N_R, verifies Clinic Cert\)) Tj ET
+BT /F1 8.5 Tf 48.00 184.00 Td ([Driver Screen] Signed Offer QR  -->  \(Clinic Scans: Verifies Nonce N_R, Sig_A, & Temperature\)) Tj ET
+BT /F1 8.5 Tf 48.00 172.00 Td ([Clinic Screen] Receipt QR  -->  \(Driver Scans: Verifies Countersignature Sig_B, commits release\)) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Resources << /Font << /F3 10 0 R /F2 9 0 R /F1 8 0 R >> >> /Contents 14 0 R
+/MediaBox [ 0 0 595.28 841.89 ] /Parent 2 0 R /Type /Page >>
+endobj
+14 0 obj
+<< /Length 5022 >> 
+stream
+0.080 0.200 0.380 rg
+0.00 831.89 595.28 10.00 re f
+0.850 0.880 0.920 RG
+0.75 w
+40.00 801.89 m 555.28 801.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 807.89 Td (COMP3025 FYP · Offline Vaccine Custody Transfer via Signed QR Handshakes) Tj ET
+BT /F1 8 Tf 430.28 807.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 42.00 m 555.28 42.00 l S
+BT /F1 8 Tf 40.00 30.00 Td (Abdurrahman Bin Milhan \(20590645\) · University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 515.28 30.00 Td (Page 3) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 765.00 Td (4. The 3-Way Signed QR Handshake Protocol \(Protocol Specification\)) Tj ET
+0.080 0.200 0.380 RG
+1.00 w
+40.00 758.00 m 450.00 758.00 l S
+0.350 0.400 0.480 rg
+BT /F1 9 Tf 40.00 742.00 Td (Detailed cryptographic payload breakdown and mutual non-repudiation sequence under zero-connectivity conditions.) Tj ET
+0.050 0.350 0.600 rg
+70.00 705.00 130.00 24.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 82.00 713.00 Td (Clinic Device \(Receiver B\)) Tj ET
+0.080 0.200 0.380 rg
+390.00 705.00 130.00 24.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 404.00 713.00 Td (Driver Device \(Sender A\)) Tj ET
+0.750 0.800 0.880 RG
+1.00 w
+135.00 705.00 m 135.00 130.00 l S
+455.00 705.00 m 455.00 130.00 l S
+0.930 0.970 1.000 rg
+50.00 617.00 495.00 52.00 re f
+0.300 0.600 0.900 RG
+0.75 w
+50.00 617.00 495.00 52.00 re S
+0.050 0.300 0.650 rg
+BT /F2 9 Tf 58.00 653.00 Td (STEP 1: Freshness Challenge \(Clinic -> Driver\) [Size ~80-120 Bytes]) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 58.00 640.00 Td (- Payload: { Nonce: N_R \(16B random\), ClinicID \(UUID\), KeyID_B \(8B hash\), Ts_R \(Timestamp\) }) Tj ET
+BT /F1 8.5 Tf 58.00 627.00 Td (- Driver Action: Validates Clinic Cert against pinned CA; locks Nonce N_R to active session \(prevents replay\).) Tj ET
+0.050 0.300 0.650 RG
+1.50 w
+135.00 621.00 m 455.00 621.00 l S
+455.00 621.00 m 448.00 625.00 l S
+455.00 621.00 m 448.00 617.00 l S
+0.930 0.990 0.950 rg
+50.00 513.00 495.00 66.00 re f
+0.200 0.650 0.350 RG
+0.75 w
+50.00 513.00 495.00 66.00 re S
+0.050 0.450 0.200 rg
+BT /F2 9 Tf 58.00 563.00 Td (STEP 2: Signed Custody Offer \(Driver -> Clinic\) [Size ~250-450 Bytes]) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 58.00 550.00 Td (- Payload: { TxID \(UUIDv4\), [BoxIDs], TempReading, PrevHash_A, Nonce: N_R, Sig_A }) Tj ET
+BT /F1 8.5 Tf 58.00 537.00 Td (- Cryptography: Canonical CBOR encoding, Base45 formatted, signed via Driver Ed25519 Private Key.) Tj ET
+BT /F1 8.5 Tf 58.00 524.00 Td (- Clinic Action: Verifies Sig_A, confirms N_R freshness, checks temp bounds, pre-commits custody locally.) Tj ET
+0.050 0.450 0.200 RG
+1.50 w
+455.00 517.00 m 135.00 517.00 l S
+135.00 517.00 m 142.00 521.00 l S
+135.00 517.00 m 142.00 513.00 l S
+0.990 0.980 0.920 rg
+50.00 418.00 495.00 56.00 re f
+0.750 0.600 0.150 RG
+0.75 w
+50.00 418.00 495.00 56.00 re S
+0.600 0.400 0.050 rg
+BT /F2 9 Tf 58.00 458.00 Td (STEP 3: Countersigned Receipt \(Clinic -> Driver\) [Size ~280-480 Bytes]) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 58.00 445.00 Td (- Payload: { TxID, Ts_Receipt, Sig_B: Ed25519_Sign\(TxID || Sig_A || Ts_Receipt\) }) Tj ET
+BT /F1 8.5 Tf 58.00 432.00 Td (- Driver Action: Verifies Clinic Sig_B; relinquishes custody lease locally; marks box state as TRANSFERRED.) Tj ET
+0.600 0.400 0.050 RG
+1.50 w
+135.00 422.00 m 455.00 422.00 l S
+455.00 422.00 m 448.00 426.00 l S
+455.00 422.00 m 448.00 418.00 l S
+0.990 0.950 0.950 rg
+50.00 310.00 495.00 80.00 re f
+0.850 0.300 0.300 RG
+0.75 w
+50.00 310.00 495.00 80.00 re S
+0.750 0.150 0.150 rg
+BT /F2 9.5 Tf 58.00 376.00 Td (Failure Recovery: The Two Generals' Problem Resolution) Tj ET
+0.250 0.250 0.300 rg
+BT /F1 8.5 Tf 58.00 362.00 Td (- Problem: Driver device runs out of battery or driver leaves before scanning QR 3.) Tj ET
+BT /F1 8.5 Tf 58.00 350.00 Td (- Local Device State: Driver status remains TRANSFER_PENDING; Clinic status is COMMITTED.) Tj ET
+BT /F1 8.5 Tf 58.00 338.00 Td (- Asymmetric Proof: Because Step 2 already carries Driver's signed offer \(Sig_A\), Clinic holds non-repudiable legal proof.) Tj ET
+BT /F1 8.5 Tf 58.00 324.00 Td (- Server Resolution: Upon reconnection, Supabase reconciles the pending record against Clinic receipt automatically.) Tj ET
+0.960 0.960 0.980 rg
+50.00 205.00 495.00 85.00 re f
+0.500 0.500 0.700 RG
+0.75 w
+50.00 205.00 495.00 85.00 re S
+0.250 0.200 0.550 rg
+BT /F2 9.5 Tf 58.00 275.00 Td (Handling Mobile Hardware Clock Drift in Network Dead Zones) Tj ET
+0.250 0.250 0.300 rg
+BT /F1 8.5 Tf 58.00 261.00 Td (- Challenge: Commodity mobile phone clocks drift significantly when disconnected from NTP servers for weeks.) Tj ET
+BT /F1 8.5 Tf 58.00 249.00 Td (- Architectural Solution: Handshake validity is decoupled from narrow wall-clock windows. Freshness is enforced) Tj ET
+BT /F1 8.5 Tf 58.00 237.00 Td (  by cryptographic nonces \(N_R\) and monotonically increasing block heights rather than real-time synchronization.) Tj ET
+BT /F1 8.5 Tf 58.00 223.00 Td (- Server Audit: Timestamps are recorded as claims and flagged for supervisor review only if skew exceeds +/-30 days.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Resources << /Font << /F3 10 0 R /F2 9 0 R /F1 8 0 R >> >> /Contents 15 0 R
+/MediaBox [ 0 0 595.28 841.89 ] /Parent 2 0 R /Type /Page >>
+endobj
+15 0 obj
+<< /Length 4557 >> 
+stream
+0.080 0.200 0.380 rg
+0.00 831.89 595.28 10.00 re f
+0.850 0.880 0.920 RG
+0.75 w
+40.00 801.89 m 555.28 801.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 807.89 Td (COMP3025 FYP · Offline Vaccine Custody Transfer via Signed QR Handshakes) Tj ET
+BT /F1 8 Tf 430.28 807.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 42.00 m 555.28 42.00 l S
+BT /F1 8 Tf 40.00 30.00 Td (Abdurrahman Bin Milhan \(20590645\) · University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 515.28 30.00 Td (Page 4) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 765.00 Td (5. Technical Glossary & Architectural Concepts \(Part 1\)) Tj ET
+0.080 0.200 0.380 RG
+1.00 w
+40.00 758.00 m 380.00 758.00 l S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 735.00 Td (Central Authority / Certificate Authority \(CA\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 722.00 Td (The central entity \(operated by the health organization/ministry\) that manages identity. In an offline environment,) Tj ET
+BT /F1 8.5 Tf 45.00 711.00 Td (devices cannot query a remote directory. Instead, the CA digitally signs short-lived device certificates that devices carry.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 693.00 Td (Pinned CA Public Key \(Root of Trust\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 680.00 Td (The organization CA's public key is hardcoded directly into the mobile application binary. This enables any mobile device) Tj ET
+BT /F1 8.5 Tf 45.00 669.00 Td (to mathematically verify certificates presented by peers offline without requiring network connectivity.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 651.00 Td (Device Certificate \(Cert_Driver / Cert_Clinic\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 638.00 Td (A compact cryptographic credential issued to a device while online, binding its public key to an authorized role.) Tj ET
+BT /F1 8.5 Tf 45.00 627.00 Td (Device permissions in this system derive strictly from validated cryptographic certificates, never from user interface toggles.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 609.00 Td (Single-Writer Custody Lease) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 596.00 Td (A distributed systems model ensuring that exactly one entity possesses write authorization for a given Box ID at any moment.) Tj ET
+BT /F1 8.5 Tf 45.00 585.00 Td (This eliminates multi-master write conflicts offline, completely removing the need for complex merge algorithms \(CRDTs\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 567.00 Td (Vaccine Box Identifier \(UUIDv4\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 554.00 Td (A 128-bit universally unique identifier generated with cryptographic randomness. The protocol operates strictly on immutable) Tj ET
+BT /F1 8.5 Tf 45.00 543.00 Td (whole box cartons \(each with its own UUIDv4\), never on mutable partial quantity counts.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 525.00 Td (PowerSync & Local SQLite Database) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 512.00 Td (SQLite provides offline-native relational persistence directly on the smartphone. PowerSync acts as the bi-directional sync) Tj ET
+BT /F1 8.5 Tf 45.00 501.00 Td (bridge, streaming changes between local SQLite and cloud Supabase/PostgreSQL whenever connectivity becomes available.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 483.00 Td (Network Dead Zone \(Zero-Connectivity / Air-Gap\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 470.00 Td (Geographic areas lacking cellular coverage or Wi-Fi. The protocol is designed to operate completely air-gapped,) Tj ET
+BT /F1 8.5 Tf 45.00 459.00 Td (relying entirely on line-of-sight optical camera sensors for peer-to-peer data transport.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 441.00 Td (Thermal Excursion Rules \(2 deg C - 8 deg C\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 428.00 Td (The standard World Health Organization thermal storage envelope for biological vaccines. Exposure to heat \(> 8 deg C\)) Tj ET
+BT /F1 8.5 Tf 45.00 417.00 Td (degrades efficacy; exposure to freezing \(< 2 deg C\) irreversibly damages vaccine adjuvants. Evaluated locally on-device.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 399.00 Td (Append-Only Hash-Chained Ledger \(PrevHash\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 386.00 Td (A local ledger structure where each block incorporates the cryptographic hash \(SHA-256\) of the preceding block \(PrevHash\).) Tj ET
+BT /F1 8.5 Tf 45.00 375.00 Td (Past history is immutable; any attempt to alter a historical temperature reading breaks the hash chain, exposing tampering.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Resources << /Font << /F3 10 0 R /F2 9 0 R /F1 8 0 R >> >> /Contents 16 0 R
+/MediaBox [ 0 0 595.28 841.89 ] /Parent 2 0 R /Type /Page >>
+endobj
+16 0 obj
+<< /Length 5157 >> 
+stream
+0.080 0.200 0.380 rg
+0.00 831.89 595.28 10.00 re f
+0.850 0.880 0.920 RG
+0.75 w
+40.00 801.89 m 555.28 801.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 807.89 Td (COMP3025 FYP · Offline Vaccine Custody Transfer via Signed QR Handshakes) Tj ET
+BT /F1 8 Tf 430.28 807.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 42.00 m 555.28 42.00 l S
+BT /F1 8 Tf 40.00 30.00 Td (Abdurrahman Bin Milhan \(20590645\) · University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 515.28 30.00 Td (Page 5) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 765.00 Td (6. Technical Glossary & Architectural Concepts \(Part 2\)) Tj ET
+0.080 0.200 0.380 RG
+1.00 w
+40.00 758.00 m 380.00 758.00 l S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 735.00 Td (Cryptographic Nonce \(N_R\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 722.00 Td (A 16-byte cryptographically secure random value \('number used once'\) generated fresh by the Clinic for every exchange.) Tj ET
+BT /F1 8.5 Tf 45.00 711.00 Td (Forces the driver's signature to be session-bound, providing mathematical defense against replay attacks \(e.g. QR screenshots\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 693.00 Td (Ed25519 Digital Signatures) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 680.00 Td (A modern EdDSA elliptic-curve signature scheme providing high performance, compact keys \(32B\), and short signatures \(64B\).) Tj ET
+BT /F1 8.5 Tf 45.00 669.00 Td (Offers robust resistance to side-channel attacks and signature malleability.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 651.00 Td (CBOR \(Concise Binary Object Representation\) & Base45) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 638.00 Td (CBOR \(RFC 8949\) serializes JSON data into compact binary payloads. Base45 \(RFC 9285\) encodes binary into QR alphanumeric) Tj ET
+BT /F1 8.5 Tf 45.00 627.00 Td (mode, maximizing optical scanning density and keeping payload size strictly within the 150-600 byte target window.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 609.00 Td (Key Identifier \(KeyID / 8-byte hash\)) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 596.00 Td (Rather than embedding bloated X.509 certificates \(400-800+ bytes\) into QR payloads, the system transmits an 8-byte KeyID) Tj ET
+BT /F1 8.5 Tf 45.00 585.00 Td (referencing pre-cached public keys, guaranteeing QR codes remain dense, low-version, and instantly scannable.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 567.00 Td (Two Generals' Problem & Asymmetric Intent) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 554.00 Td (A classic distributed systems dilemma where confirmation cannot be guaranteed over an unreliable channel.) Tj ET
+BT /F1 8.5 Tf 45.00 543.00 Td (Resolved by recording Step 2 as Driver commitment \(Sig_A\); if Step 3 fails, cloud reconciles in Clinic favor upon upload.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 525.00 Td (Fork & Double-Transfer Detection) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 512.00 Td (The offline equivalent of double-spending. If a driver signs two offers for the same Box ID to two clinics while offline,) Tj ET
+BT /F1 8.5 Tf 45.00 501.00 Td (both signatures enter the cloud. PostgreSQL detects the branch in the box's hash chain and flags the transaction as a Dispute.) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 483.00 Td (Web Admin Dashboard & Dispute Resolution Engine) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.5 Tf 45.00 470.00 Td (A centralized management portal displaying end-to-end box provenance, temperature compliance graphs, and automated alerts) Tj ET
+BT /F1 8.5 Tf 45.00 459.00 Td (for any cryptographic fork disputes or uncertified peer interactions.) Tj ET
+0.950 0.980 1.000 rg
+40.00 205.00 515.00 125.00 re f
+0.200 0.450 0.800 RG
+0.75 w
+40.00 205.00 515.00 125.00 re S
+0.080 0.250 0.500 rg
+BT /F2 10 Tf 48.00 315.00 Td (Supervisor Q&A Summary Card \(Quick Academic Reference\)) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 8.5 Tf 48.00 298.00 Td (Why QR Codes over BLE / NFC?) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.2 Tf 195.00 298.00 Td (Air-gapped visual audit, zero pairing fragmentation across iOS/Android, no radio interference around cold boxes.) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 8.5 Tf 48.00 282.00 Td (Why not Blockchain?) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.2 Tf 195.00 282.00 Td (Distributed consensus and PoW/PoS nodes are unfeasible on battery-constrained phones in dead zones; hash-chain suffices.) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 8.5 Tf 48.00 266.00 Td (Why no CRDTs?) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.2 Tf 195.00 266.00 Td (Single-writer lease applied strictly to whole immutable cartons eliminates concurrent multi-master write conflicts.) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 8.5 Tf 48.00 250.00 Td (How is Clock Drift handled?) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.2 Tf 195.00 250.00 Td (Freshness is enforced through nonces and hash-chain block height, preventing false rejections from hardware clock skew.) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 8.5 Tf 48.00 234.00 Td (Step 3 Interruption?) Tj ET
+0.250 0.300 0.380 rg
+BT /F1 8.2 Tf 195.00 234.00 Td (Two Generals' resolution: Step 2 contains non-repudiable driver signature; server automatically completes custody on sync.) Tj ET
+endstream
+endobj
+11 0 obj
+[ 17 0 R 18 0 R ]
+endobj
+19 0 obj
+<< /C [ 0.980392 0.803922 0.352941 ] /QuadPoints [ 430.28 814.0502 468.512
+814.0502 430.28 806.0502 468.512 806.0502 ] /M (D:20261021134548+08'00') /Rect
+[ 430.28 806.0502 468.512 814.0502 ] /T (Abdurrahman Milhan) /Subtype /Highlight
+/F 4 >>
+endobj
+17 0 obj
+<< /AP << /N 20 0 R >> /C [ 0.980392 0.803922 0.352941 ] /QuadPoints [ 430.28
+814.0502 468.512 814.0502 430.28 806.0502 468.512 806.0502 ] /M (D:20261021134548+08'00')
+/Rect [ 430.28 806.0502 468.512 814.0502 ] /T (Abdurrahman Milhan) /Subtype
+/Highlight /F 4 >>
+endobj
+20 0 obj
+<< /Filter /FlateDecode /Resources << /ExtGState << /GS1 << /BM /Multiply
+/Type /ExtGState >> >> /ColorSpace << /CS1 [ /ICCBased 21 0 R ] >> >> /BBox
+[ 0 0 38.232 8 ] /Type /XObject /Subtype /Form /Length 134 >> 
+stream
+x51Â0E÷âŸÀuì4MfæŠXÀRJï/aGAü,½<Øp€ıi%QAÅ÷;>˜/·;ÁÔ*k‡>t‘–NÃ|uëåÖ”ñöÊB%D¬$HÎ1Z¨x;–ºRË¸ŸfØ4P(ÿİ(F õtĞŞ1Âgx Ol?óî+I
+endstream
+endobj
+21 0 obj
+<< /Length 2612 /Alternate /DeviceRGB /Filter /FlateDecode /N 3 >> 
+stream
+x–wTSÙ‡Ï½7½Ğ" %ôz	 Ò;HQ‰I€P†„&vDF)VdTÀG‡"cEƒ‚b×	òPÆÁQDEåİŒk	ï­5óŞšıÇYßÙç·×Ùgï}×º Pü‚ÂtX€4¡XîëÁ\ËÄ÷XÀáffGøDÔü½=™™¨HÆ³öî.€d»Û,¿P&sÖÿ‘"7C$ 
+EÕ6<~&å”S³Å2ÿÊô•)2†12¡	¢¬"ãÄ¯lö§æ+»É˜—&ä¡YÎ¼4Œ»PŞš%á£Œ¡\˜%àg£|e½TIš å÷(ÓÓøœL 0™_Ìç&¡l‰2Eî‰ò ”Ä9¼r‹ù9h x¦gäŠ‰Ib¦×˜iåèÈfúñ³Sùb1+”ÃMáˆxLÏô´0€¯o–E%Ym™h‘í­ííYÖæhù¿Ùß~Sı=ÈzûUñ&ìÏAŒYßlì¬/½ ö$Z›³¾•U ´m@åá¬Oï  ò ´Şœó†l^’Äâ'‹ììlsŸk.+è7ûŸ‚oÊ¿†9÷™ËîûV;¦?#I3eEå¦§¦KDÌÌ—Ïdı÷ÿãÀ9iÍÉÃ,œŸÀñ…èUQè”	„‰h»…<X.d
+„Õá6'~khu_ }…9P¸IÈo= C#$n?z}ë[1
+È¾¼h­‘¯s2zşçú\ŠnáLA"Sæödr%¢,£ß„lÁt 
+4.0,`€3pŞ  „€H–.Hi@²A>Ø 
+A1Øvƒjp ÔzĞN‚6p\WÀp€G@
+†ÁK0Şi‚ğ¢Aª¤™BÖZyCAP8ÅC‰’@ùĞ&¨*ƒª¡CP=ô#tº]ƒú Ğ 4ı}„˜ÓaØ ¶€Ù°;GÂËàDxœÀÛáJ¸>·Âáğ ,…_Â“@ÈÑFXñDBX$!k‘"¤©Eš¤¹H‘qä‡¡a˜Æã‡YŒábVaÖbJ0Õ˜c˜VLæ6f3ù‚¥bÕ±¦X'¬?v	6›-ÄV``[°—±Øaì;ÇÀâp~¸\2n5®·×Œ»€ëÃá&ñx¼*Şï‚Ásğb|!¾
+ßÆ¿'	Zk‚!– $l$Tçı„Â4Q¨Ot"†yÄ\b)±ØA¼I&N“I†$R$)™´TIj"]&=&½!“É:dGrY@^O®$Ÿ _%’?P”(&OJEBÙN9J¹@y@yC¥R¨nÔXª˜ºZO½D}J}/G“3—ó—ãÉ­“«‘k•ë—{%O”×—w—_.Ÿ'_!Jş¦ü¸QÁ@ÁS£°V¡Fá´Â=…IEš¢•bˆbšb‰bƒâ5ÅQ%¼’’·O©@é°Ò%¥!BÓ¥yÒ¸´M´:ÚeÚ0G7¤ûÓ“éÅôè½ô	e%e[å(ååå³ÊRÂ0`ø3R¥Œ“Œ»Œó4æ¹ÏãÏÛ6¯i^ÿ¼)•ù*n*|•"•f••ªLUoÕÕªmªOÔ0j&jajÙjûÕ.«Ï§ÏwÏ_4ÿäü‡ê°º‰z¸újõÃê=ê“š¾U—4Æ5šnšÉšåšç4Ç´hZµZåZçµ^0•™îÌTf%³‹9¡­®í§-Ñ>¤İ«=­c¨³Xg£N³Î]’.[7A·\·SwBOK/X/_¯Qï¡>QŸ­Ÿ¤¿G¿[ÊÀĞ Ú`‹A›Á¨¡Š¡¿aa£ác#ª‘«Ñ*£Z£;Æ8c¶qŠñ>ã[&°‰I’IÉMSØÔŞT`ºÏ´Ïkæh&4«5»Ç¢°ÜYY¬FÖ 9Ã<È|£y›ù+=‹X‹İ_,í,S-ë,Y)YXm´ê°úÃÚÄšk]c}Ç†jãc³Î¦İæµ­©-ßv¿í};š]°İ»N»Ïöö"û&û1=‡x‡½÷Øtv(»„}Õëèá¸ÎñŒã'{'±ÓI§ßYÎ)ÎÎ£ğÔ-rÑqá¸r‘.d.Œ_xp¡ÔUÛ•ãZëúÌM×çvÄmÄİØ=Ùı¸û+K‘G‹Ç”§“çÏ^ˆ—¯W‘W¯·’÷bïjï§>:>‰>>¾v¾«}/øaııvúİó×ğçú×ûO8¬	è
+¤FV>2	uÃÁÁ»‚/Ò_$\ÔBüCv…<	5]ús.,4¬&ìy¸Ux~xw-bEDCÄ»HÈÒÈG‹KwFÉGÅEÕGME{E—EK—X,Y³äFŒZŒ ¦={$vr©÷ÒİK‡ãìâ
+ãî.3\–³ìÚrµå©ËÏ®_ÁYq*ßÿ‰Â©åL®ô_¹wå×“»‡û’çÆ+çñ]øeü‘—„²„ÑD—Ä]‰cI®IIãOAµàu²_òä©””£)3©Ñ©Íi„´ø´ÓB%aŠ°+]3='½/Ã4£0CºÊiÕîU¢@Ñ‘L(sYf»˜şLõHŒ$›%ƒY³j²ŞgGeŸÊQÌæôäšänËÉóÉû~5f5wug¾vş†üÁ5îk­…Ö®\Û¹Nw]Áºáõ¾ëm mHÙğËFËeßnŠŞÔQ Q°¾`h³ïæÆB¹BQá½-Î[lÅllíİf³­jÛ—"^ÑõbËâŠâO%Ü’ëßY}WùİÌö„í½¥ö¥ûwàvwÜİéºóX™bY^ÙĞ®à]­åÌò¢ò·»Wì¾Va[q`id´2¨²½J¯jGÕ§ê¤êšæ½ê{·íÚÇÛ×¿ßmÓÅ>¼È÷Pk­AmÅaÜá¬ÃÏë¢êº¿g_DíHñ‘ÏG…G¥ÇÂuÕ;Ô×7¨7”6Â’Æ±ãqÇoıàõC{«éP3£¹ø8!9ñâÇøï<ÙyŠ}ªé'ıŸö¶ĞZŠZ¡ÖÜÖ‰¶¤6i{L{ßé€ÓÎ-?›ÿ|ôŒö™š³ÊgKÏ‘Îœ›9Ÿw~òBÆ…ñ‹‰‡:Wt>º´äÒ®°®ŞË—¯^ñ¹r©Û½ûüU—«g®9];}}½í†ıÖ»–_ì~iéµïm½ép³ı–ã­¾}çú]û/Şöº}åÿ‹úî.¾{ÿ^Ü=é}ŞıÑ©^?Ìz8ıhıcìã¢'
+O*ª?­ıÕø×f©½ôì ×`Ï³ˆg†¸C/ÿ•ù¯OÃÏ©Ï+F´FêG­GÏŒùŒİz±ôÅğËŒ—Óã…¿)ş¶÷•Ñ«Ÿ~wû½gbÉÄğkÑë™?JŞ¨¾9úÖömçdèäÓwiï¦§ŠŞ«¾?öı¡ûcôÇ‘éìOøO•Ÿ?w|	üòx&mfæß÷„óû
+endstream
+endobj
+22 0 obj
+<< /C [ 0.980392 0.803922 0.352941 ] /QuadPoints [ 256.384 753.2402 272.38
+753.2402 256.384 741.2402 272.38 741.2402 ] /M (D:20261021134553+08'00') /Rect
+[ 256.384 741.2402 272.38 753.2402 ] /T (Abdurrahman Milhan) /Subtype /Highlight
+/F 4 >>
+endobj
+18 0 obj
+<< /AP << /N 23 0 R >> /C [ 0.980392 0.803922 0.352941 ] /QuadPoints [ 256.384
+753.2402 272.38 753.2402 256.384 741.2402 272.38 741.2402 ] /M (D:20261021134553+08'00')
+/Rect [ 256.384 741.2402 272.38 753.2402 ] /T (Abdurrahman Milhan) /Subtype
+/Highlight /F 4 >>
+endobj
+23 0 obj
+<< /Filter /FlateDecode /Resources << /ExtGState << /GS1 << /BM /Multiply
+/Type /ExtGState >> >> /ColorSpace << /CS1 [ /ICCBased 24 0 R ] >> >> /BBox
+[ 0 0 15.996 12 ] /Type /XObject /Subtype /Form /Length 141 >> 
+stream
+x5KÂ0D÷œbNàÆù”zÍ¢ëŠE6€Tz‰qE+ÏÏŞ±`GàÑ"f#4â»aÅÃí®¨‚Ø’E†özH%ZVÃLêIê2âMÍ$*JÑš¤¸Ş«4Ëõ_õÁ­±í@ùs$ìé°[»…±v&êü‹7Àù <°ü ßJ,j
+endstream
+endobj
+24 0 obj
+<< /Length 2612 /Alternate /DeviceRGB /Filter /FlateDecode /N 3 >> 
+stream
+x–wTSÙ‡Ï½7½Ğ" %ôz	 Ò;HQ‰I€P†„&vDF)VdTÀG‡"cEƒ‚b×	òPÆÁQDEåİŒk	ï­5óŞšıÇYßÙç·×Ùgï}×º Pü‚ÂtX€4¡XîëÁ\ËÄ÷XÀáffGøDÔü½=™™¨HÆ³öî.€d»Û,¿P&sÖÿ‘"7C$ 
+EÕ6<~&å”S³Å2ÿÊô•)2†12¡	¢¬"ãÄ¯lö§æ+»É˜—&ä¡YÎ¼4Œ»PŞš%á£Œ¡\˜%àg£|e½TIš å÷(ÓÓøœL 0™_Ìç&¡l‰2Eî‰ò ”Ä9¼r‹ù9h x¦gäŠ‰Ib¦×˜iåèÈfúñ³Sùb1+”ÃMáˆxLÏô´0€¯o–E%Ym™h‘í­ííYÖæhù¿Ùß~Sı=ÈzûUñ&ìÏAŒYßlì¬/½ ö$Z›³¾•U ´m@åá¬Oï  ò ´Şœó†l^’Äâ'‹ììlsŸk.+è7ûŸ‚oÊ¿†9÷™ËîûV;¦?#I3eEå¦§¦KDÌÌ—Ïdı÷ÿãÀ9iÍÉÃ,œŸÀñ…èUQè”	„‰h»…<X.d
+„Õá6'~khu_ }…9P¸IÈo= C#$n?z}ë[1
+È¾¼h­‘¯s2zşçú\ŠnáLA"Sæödr%¢,£ß„lÁt 
+4.0,`€3pŞ  „€H–.Hi@²A>Ø 
+A1Øvƒjp ÔzĞN‚6p\WÀp€G@
+†ÁK0Şi‚ğ¢Aª¤™BÖZyCAP8ÅC‰’@ùĞ&¨*ƒª¡CP=ô#tº]ƒú Ğ 4ı}„˜ÓaØ ¶€Ù°;GÂËàDxœÀÛáJ¸>·Âáğ ,…_Â“@ÈÑFXñDBX$!k‘"¤©Eš¤¹H‘qä‡¡a˜Æã‡YŒábVaÖbJ0Õ˜c˜VLæ6f3ù‚¥bÕ±¦X'¬?v	6›-ÄV``[°—±Øaì;ÇÀâp~¸\2n5®·×Œ»€ëÃá&ñx¼*Şï‚Ásğb|!¾
+ßÆ¿'	Zk‚!– $l$Tçı„Â4Q¨Ot"†yÄ\b)±ØA¼I&N“I†$R$)™´TIj"]&=&½!“É:dGrY@^O®$Ÿ _%’?P”(&OJEBÙN9J¹@y@yC¥R¨nÔXª˜ºZO½D}J}/G“3—ó—ãÉ­“«‘k•ë—{%O”×—w—_.Ÿ'_!Jş¦ü¸QÁ@ÁS£°V¡Fá´Â=…IEš¢•bˆbšb‰bƒâ5ÅQ%¼’’·O©@é°Ò%¥!BÓ¥yÒ¸´M´:ÚeÚ0G7¤ûÓ“éÅôè½ô	e%e[å(ååå³ÊRÂ0`ø3R¥Œ“Œ»Œó4æ¹ÏãÏÛ6¯i^ÿ¼)•ù*n*|•"•f••ªLUoÕÕªmªOÔ0j&jajÙjûÕ.«Ï§ÏwÏ_4ÿäü‡ê°º‰z¸újõÃê=ê“š¾U—4Æ5šnšÉšåšç4Ç´hZµZåZçµ^0•™îÌTf%³‹9¡­®í§-Ñ>¤İ«=­c¨³Xg£N³Î]’.[7A·\·SwBOK/X/_¯Qï¡>QŸ­Ÿ¤¿G¿[ÊÀĞ Ú`‹A›Á¨¡Š¡¿aa£ác#ª‘«Ñ*£Z£;Æ8c¶qŠñ>ã[&°‰I’IÉMSØÔŞT`ºÏ´Ïkæh&4«5»Ç¢°ÜYY¬FÖ 9Ã<È|£y›ù+=‹X‹İ_,í,S-ë,Y)YXm´ê°úÃÚÄšk]c}Ç†jãc³Î¦İæµ­©-ßv¿í};š]°İ»N»Ïöö"û&û1=‡x‡½÷Øtv(»„}Õëèá¸ÎñŒã'{'±ÓI§ßYÎ)ÎÎ£ğÔ-rÑqá¸r‘.d.Œ_xp¡ÔUÛ•ãZëúÌM×çvÄmÄİØ=Ùı¸û+K‘G‹Ç”§“çÏ^ˆ—¯W‘W¯·’÷bïjï§>:>‰>>¾v¾«}/øaııvúİó×ğçú×ûO8¬	è
+¤FV>2	uÃÁÁ»‚/Ò_$\ÔBüCv…<	5]ús.,4¬&ìy¸Ux~xw-bEDCÄ»HÈÒÈG‹KwFÉGÅEÕGME{E—EK—X,Y³äFŒZŒ ¦={$vr©÷ÒİK‡ãìâ
+ãî.3\–³ìÚrµå©ËÏ®_ÁYq*ßÿ‰Â©åL®ô_¹wå×“»‡û’çÆ+çñ]øeü‘—„²„ÑD—Ä]‰cI®IIãOAµàu²_òä©””£)3©Ñ©Íi„´ø´ÓB%aŠ°+]3='½/Ã4£0CºÊiÕîU¢@Ñ‘L(sYf»˜şLõHŒ$›%ƒY³j²ŞgGeŸÊQÌæôäšänËÉóÉû~5f5wug¾vş†üÁ5îk­…Ö®\Û¹Nw]Áºáõ¾ëm mHÙğËFËeßnŠŞÔQ Q°¾`h³ïæÆB¹BQá½-Î[lÅllíİf³­jÛ—"^ÑõbËâŠâO%Ü’ëßY}WùİÌö„í½¥ö¥ûwàvwÜİéºóX™bY^ÙĞ®à]­åÌò¢ò·»Wì¾Va[q`id´2¨²½J¯jGÕ§ê¤êšæ½ê{·íÚÇÛ×¿ßmÓÅ>¼È÷Pk­AmÅaÜá¬ÃÏë¢êº¿g_DíHñ‘ÏG…G¥ÇÂuÕ;Ô×7¨7”6Â’Æ±ãqÇoıàõC{«éP3£¹ø8!9ñâÇøï<ÙyŠ}ªé'ıŸö¶ĞZŠZ¡ÖÜÖ‰¶¤6i{L{ßé€ÓÎ-?›ÿ|ôŒö™š³ÊgKÏ‘Îœ›9Ÿw~òBÆ…ñ‹‰‡:Wt>º´äÒ®°®ŞË—¯^ñ¹r©Û½ûüU—«g®9];}}½í†ıÖ»–_ì~iéµïm½ép³ı–ã­¾}çú]û/Şöº}åÿ‹úî.¾{ÿ^Ü=é}ŞıÑ©^?Ìz8ıhıcìã¢'
+O*ª?­ıÕø×f©½ôì ×`Ï³ˆg†¸C/ÿ•ù¯OÃÏ©Ï+F´FêG­GÏŒùŒİz±ôÅğËŒ—Óã…¿)ş¶÷•Ñ«Ÿ~wû½gbÉÄğkÑë™?JŞ¨¾9úÖömçdèäÓwiï¦§ŠŞ«¾?öı¡ûcôÇ‘éìOøO•Ÿ?w|	üòx&mfæß÷„óû
+endstream
+endobj
+25 0 obj
+<< /Producer (macOS Version 27.0.1 \(Build 26A434\) Quartz PDFDocument, Serializer 1.0)
+>>
+endobj
+xref
+0 26
+0000000000 65535 f 
+0000000022 00000 n 
+0000000071 00000 n 
+0000000459 00000 n 
+0000005568 00000 n 
+0000011685 00000 n 
+0000016917 00000 n 
+0000021684 00000 n 
+0000000154 00000 n 
+0000000251 00000 n 
+0000000353 00000 n 
+0000027051 00000 n 
+0000000630 00000 n 
+0000005724 00000 n 
+0000011841 00000 n 
+0000017073 00000 n 
+0000021840 00000 n 
+0000027344 00000 n 
+0000030977 00000 n 
+0000027085 00000 n 
+0000027623 00000 n 
+0000028004 00000 n 
+0000030718 00000 n 
+0000031256 00000 n 
+0000031645 00000 n 
+0000034359 00000 n 
+
+trailer
+<< /Info 25 0 R /ID [ <316dc388240b6bc31cdc36831ab83ba8> <316dc388240b6bc31cdc36831ab83ba8>
+] /Root 1 0 R /Size 26 >> 
+startxref
+34466
+%%EOF

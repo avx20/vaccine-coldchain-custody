@@ -1,0 +1,463 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 5013 >>
+stream
+0.080 0.200 0.380 rg
+0.00 833.89 595.28 8.00 re f
+0.850 0.880 0.920 RG
+0.50 w
+40.00 806.89 m 555.28 806.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 811.89 Td (COMP3025 FYP - Plain-English Guide to Offline Vaccine Custody Transfer) Tj ET
+BT /F1 8 Tf 445.28 811.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 40.00 m 555.28 40.00 l S
+BT /F1 8 Tf 40.00 28.00 Td (Abdurrahman Bin Milhan \(20590645\) - University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 525.28 28.00 Td (Page 1) Tj ET
+0.950 0.970 1.000 rg
+40.00 715.00 515.00 75.00 re f
+0.200 0.400 0.700 RG
+2.00 w
+40.00 715.00 m 40.00 790.00 l S
+0.080 0.200 0.380 rg
+BT /F2 16 Tf 52.00 770.00 Td (Plain-English Architectural & Process Guide) Tj ET
+0.200 0.300 0.450 rg
+BT /F2 11 Tf 52.00 752.00 Td (Verifiable Offline Custody Transfer for Vaccine Cold-Chain Logistics) Tj ET
+0.400 0.450 0.550 rg
+BT /F3 9 Tf 52.00 737.00 Td (A Layman-Accessible System Breakdown with Every Technical Term Explained) Tj ET
+BT /F1 8.5 Tf 52.00 723.00 Td (Student: Abdurrahman Bin Milhan \(20590645\)  |  Supervisor: Dr Tan Chye Cheah) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 12 Tf 40.00 685.00 Td (1. What Problem Does This System Solve? \(Plain English\)) Tj ET
+0.080 0.200 0.380 RG
+0.75 w
+40.00 681.00 m 340.00 681.00 l S
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 40.00 667.00 Td (Vaccines spoil if they get too hot \(above 8 deg C\) or freeze \(below 2 deg C\). When transport trucks deliver) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 40.00 655.00 Td (vaccines to remote rural clinics in deep jungles or rural areas, there is zero cellular signal or internet) Tj ET
+0.050 0.450 0.250 rg
+BT /F3 8.5 Tf 40.00 643.00 Td (\(known as a network dead zone or air-gapped environment\).) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 40.00 631.00 Td (Today, doctors in those remote clinics cannot verify who held the carton or whether temperature was breached.) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 40.00 619.00 Td (This project builds an offline-first mobile app \(an app that functions 100% without internet\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 40.00 607.00 Td (that lets a Driver and a Clinic hand over vaccine cartons using a 3-step QR code handshake \(pointing cameras) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.5 Tf 40.00 595.00 Td (at each other's phone screens\). When phones get internet later, the cloud automatically verifies all records.) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 12 Tf 40.00 575.00 Td (2. The 4 System Actors \(Who is involved?\)) Tj ET
+40.00 571.00 m 250.00 571.00 l S
+0.970 0.980 1.000 rg
+40.00 523.00 515.00 45.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 523.00 515.00 45.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9 Tf 48.00 557.00 Td (1. The Driver \(Sender\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8 Tf 48.00 545.00 Td (Transports the vaccine boxes in a refrigerated truck. Runs the app in Driver Mode.) Tj ET
+0.150 0.400 0.250 rg
+BT /F3 8 Tf 48.00 534.00 Td (Holds the temporary exclusive right \(single-writer lease\) to log temperature and show the transfer QR.) Tj ET
+0.970 0.980 1.000 rg
+40.00 473.00 515.00 45.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 473.00 515.00 45.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9 Tf 48.00 507.00 Td (2. The Clinic Nurse / Staff \(Receiver\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8 Tf 48.00 495.00 Td (Works at the rural healthcare facility. Runs the app in Clinic Mode.) Tj ET
+0.150 0.400 0.250 rg
+BT /F3 8 Tf 48.00 484.00 Td (Initiates handovers with a fresh challenge QR, verifies temperature logs, and returns a signed receipt QR.) Tj ET
+0.970 0.980 1.000 rg
+40.00 423.00 515.00 45.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 423.00 515.00 45.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9 Tf 48.00 457.00 Td (3. The Cloud Backend \(Supabase & CA\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8 Tf 48.00 445.00 Td (The central organization server with a Certificate Authority \(the trusted digital passport office\).) Tj ET
+0.150 0.400 0.250 rg
+BT /F3 8 Tf 48.00 434.00 Td (When phones reconnect to the internet, it verifies every digital signature and catches any cheating.) Tj ET
+0.970 0.980 1.000 rg
+40.00 373.00 515.00 45.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 373.00 515.00 45.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9 Tf 48.00 407.00 Td (4. The Health Administrator \(Auditor\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8 Tf 48.00 395.00 Td (Supervisors sitting at central health headquarters.) Tj ET
+0.150 0.400 0.250 rg
+BT /F3 8 Tf 48.00 384.00 Td (Monitors a Web Admin Dashboard \(website\) showing a live map of boxes, temperature alerts, and disputes.) Tj ET
+0.970 0.980 1.000 rg
+40.00 323.00 515.00 45.00 re f
+0.800 0.860 0.940 RG
+0.50 w
+40.00 323.00 515.00 45.00 re S
+0.080 0.250 0.500 rg
+BT /F2 9 Tf 48.00 357.00 Td (\(+1 Testing Tool\) The Virtual Browser Peer) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8 Tf 48.00 345.00 Td (A simulation program running inside a Mac computer using its webcam and screen.) Tj ET
+0.150 0.400 0.250 rg
+BT /F3 8 Tf 48.00 334.00 Td (Acts like a real second smartphone so the developer can test scanning QR codes without 2 phones daily.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 5680 >>
+stream
+0.080 0.200 0.380 rg
+0.00 833.89 595.28 8.00 re f
+0.850 0.880 0.920 RG
+0.50 w
+40.00 806.89 m 555.28 806.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 811.89 Td (COMP3025 FYP - Plain-English Guide to Offline Vaccine Custody Transfer) Tj ET
+BT /F1 8 Tf 445.28 811.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 40.00 m 555.28 40.00 l S
+BT /F1 8 Tf 40.00 28.00 Td (Abdurrahman Bin Milhan \(20590645\) - University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 525.28 28.00 Td (Page 2) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 765.00 Td (3. Visual End-to-End Workflow \(From Depot to Clinic to Cloud\)) Tj ET
+0.080 0.200 0.380 RG
+0.75 w
+40.00 760.00 m 390.00 760.00 l S
+0.050 0.350 0.600 rg
+40.00 717.00 515.00 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8.5 Tf 48.00 722.00 Td (PHASE 1: Morning at Depot \(Online with Internet\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 661.00 515.00 56.00 re f
+0.800 0.850 0.900 RG
+0.50 w
+40.00 661.00 515.00 56.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 703.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 703.00 Td ([Central Authority Server] -> Issues digital passports \(Certificates\) binding phone keys to official roles.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 689.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 689.00 Td ([Depot Staff] -> Assigns vaccine Box IDs \(UUIDv4: 128-bit unique barcodes\) to the Driver.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 675.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 675.00 Td ([PowerSync Engine] -> Syncs initial custody state to Driver local SQLite database \(on-phone database\).) Tj ET
+0.600 0.650 0.750 RG
+1.20 w
+297.00 661.00 m 297.00 651.00 l S
+297.00 651.00 m 294.00 655.00 l S
+297.00 651.00 m 300.00 655.00 l S
+0.300 0.350 0.450 rg
+40.00 631.00 515.00 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8.5 Tf 48.00 636.00 Td (PHASE 2: Transit in the Jungle \(Network Dead Zone - No Signal\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 561.00 515.00 70.00 re f
+0.800 0.850 0.900 RG
+0.50 w
+40.00 561.00 515.00 70.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 617.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 617.00 Td ([Driver Truck] -> Driver holds sole digital right \(single-writer lease\) to log events for their boxes.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 603.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 603.00 Td ([Temperature Check] -> Driver logs temperature using a simulated calibrated digital thermometer.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 589.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 589.00 Td ([On-Device Evaluation] -> If temperature is between 2-8 deg C -> Saved to phone append-only hash chain.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 575.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 575.00 Td ([Cold-Chain Alert!] -> If temp < 2 deg C or > 8 deg C -> Phone triggers Red Thermal Excursion Alarm!) Tj ET
+0.600 0.650 0.750 RG
+1.20 w
+297.00 561.00 m 297.00 551.00 l S
+297.00 551.00 m 294.00 555.00 l S
+297.00 551.00 m 300.00 555.00 l S
+0.050 0.500 0.300 rg
+40.00 531.00 515.00 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8.5 Tf 48.00 536.00 Td (PHASE 3: Delivery at Remote Clinic \(Air-Gapped Optical QR Handshake\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 475.00 515.00 56.00 re f
+0.800 0.850 0.900 RG
+0.50 w
+40.00 475.00 515.00 56.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 517.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 517.00 Td (Step 1: Clinic shows Challenge QR \(with a fresh 16-byte random Nonce: number used once\) -> Driver scans.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 503.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 503.00 Td (Step 2: Driver shows Signed Offer QR \(Box IDs + Temp + Ed25519 digital signature\) -> Clinic scans.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 489.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 489.00 Td (Step 3: Clinic shows Signed Receipt QR \(countersignature confirming acceptance\) -> Driver scans and releases lease.) Tj ET
+0.600 0.650 0.750 RG
+1.20 w
+297.00 475.00 m 297.00 465.00 l S
+297.00 465.00 m 294.00 469.00 l S
+297.00 465.00 m 300.00 469.00 l S
+0.400 0.200 0.650 rg
+40.00 445.00 515.00 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8.5 Tf 48.00 450.00 Td (PHASE 4: Return to Civilization \(Phones Reconnect to Internet\)) Tj ET
+0.980 0.980 0.990 rg
+40.00 389.00 515.00 56.00 re f
+0.800 0.850 0.900 RG
+0.50 w
+40.00 389.00 515.00 56.00 re S
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 431.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 431.00 Td ([Automatic Upload] -> Both phones upload their local SQLite records quietly to Supabase via PowerSync.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 417.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 417.00 Td ([Cloud Verification] -> Server checks every digital signature mathematically to ensure nothing was forged.) Tj ET
+0.200 0.250 0.350 rg
+BT /F2 9 Tf 50.00 403.00 Td (-) Tj ET
+BT /F1 8 Tf 60.00 403.00 Td ([Dispute Detection] -> If a driver tried to transfer the same box to 2 clinics -> Flagged as a Fraud Fork!) Tj ET
+0.940 0.980 0.940 rg
+40.00 120.00 515.00 80.00 re f
+0.300 0.700 0.400 RG
+0.75 w
+40.00 120.00 515.00 80.00 re S
+0.050 0.450 0.200 rg
+BT /F2 9.5 Tf 48.00 185.00 Td (Why No CRDTs? \(The Single-Writer Lease Model in Plain English\)) Tj ET
+0.200 0.250 0.300 rg
+BT /F1 8.2 Tf 48.00 172.00 Td (Standard collaborative apps use CRDTs \(Conflict-free Replicated Data Types, used when two people edit Google Docs) Tj ET
+BT /F1 8.2 Tf 48.00 160.00 Td (offline at the same time and merge later\). However, a physical vaccine box cannot be in two trucks at the same time!) Tj ET
+BT /F1 8.2 Tf 48.00 148.00 Td (Therefore, we enforce a Single-Writer Lease \(a digital rule that only the verified person holding the physical box has the) Tj ET
+BT /F1 8.2 Tf 48.00 136.00 Td (right to record events for it\). This eliminates all merge conflicts and keeps phone processing ultra-fast and lightweight.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 5113 >>
+stream
+0.080 0.200 0.380 rg
+0.00 833.89 595.28 8.00 re f
+0.850 0.880 0.920 RG
+0.50 w
+40.00 806.89 m 555.28 806.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 811.89 Td (COMP3025 FYP - Plain-English Guide to Offline Vaccine Custody Transfer) Tj ET
+BT /F1 8 Tf 445.28 811.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 40.00 m 555.28 40.00 l S
+BT /F1 8 Tf 40.00 28.00 Td (Abdurrahman Bin Milhan \(20590645\) - University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 525.28 28.00 Td (Page 3) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 765.00 Td (4. The 3-Way Optical QR Handshake Protocol \(Detailed Diagram\)) Tj ET
+0.080 0.200 0.380 RG
+0.75 w
+40.00 760.00 m 420.00 760.00 l S
+0.050 0.350 0.600 rg
+70.00 715.00 130.00 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8.5 Tf 82.00 722.00 Td (Clinic Phone \(Receiver\)) Tj ET
+0.080 0.200 0.380 rg
+395.00 715.00 130.00 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8.5 Tf 408.00 722.00 Td (Driver Phone \(Sender\)) Tj ET
+0.750 0.800 0.880 RG
+0.75 w
+135.00 715.00 m 135.00 150.00 l S
+460.00 715.00 m 460.00 150.00 l S
+0.930 0.970 1.000 rg
+50.00 630.00 495.00 54.00 re f
+0.300 0.600 0.900 RG
+0.75 w
+50.00 630.00 495.00 54.00 re S
+0.050 0.300 0.650 rg
+BT /F2 9 Tf 58.00 668.00 Td (STEP 1: Challenge QR \(Clinic shows -> Driver scans with camera\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.2 Tf 58.00 655.00 Td (Clinic creates a Nonce \(N_R: a 16-byte fresh random number used once\) and displays QR 1.) Tj ET
+BT /F3 8.2 Tf 58.00 644.00 Td (Driver scans QR 1: Locks this exchange to this specific moment. Prevents Replay Attacks \(using an old screenshot\).) Tj ET
+0.050 0.300 0.650 RG
+1.50 w
+135.00 634.00 m 460.00 634.00 l S
+460.00 634.00 m 453.00 638.00 l S
+460.00 634.00 m 453.00 630.00 l S
+0.930 0.990 0.950 rg
+50.00 528.00 495.00 66.00 re f
+0.200 0.650 0.350 RG
+0.75 w
+50.00 528.00 495.00 66.00 re S
+0.050 0.450 0.200 rg
+BT /F2 9 Tf 58.00 578.00 Td (STEP 2: Signed Offer QR \(Driver shows -> Clinic scans with camera\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.2 Tf 58.00 565.00 Td (Driver bundles Box IDs \(UUIDv4\) + Current Temperature + Nonce \(N_R\).) Tj ET
+BT /F1 8.2 Tf 58.00 553.00 Td (Driver signs it with Ed25519 \(an unforgeable mathematical signature using driver secret key\) and displays QR 2.) Tj ET
+BT /F3 8.2 Tf 58.00 541.00 Td (Clinic scans QR 2: Verifies signature, confirms temperature stayed 2-8 deg C, pre-commits custody to Clinic.) Tj ET
+0.050 0.450 0.200 RG
+1.50 w
+460.00 532.00 m 135.00 532.00 l S
+135.00 532.00 m 142.00 536.00 l S
+135.00 532.00 m 142.00 528.00 l S
+0.990 0.980 0.920 rg
+50.00 438.00 495.00 56.00 re f
+0.750 0.600 0.150 RG
+0.75 w
+50.00 438.00 495.00 56.00 re S
+0.600 0.400 0.050 rg
+BT /F2 9 Tf 58.00 478.00 Td (STEP 3: Countersigned Receipt QR \(Clinic shows -> Driver scans with camera\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.2 Tf 58.00 465.00 Td (Clinic creates a Countersignature \(a second mathematical signature signed over the driver's offer\) and displays QR 3.) Tj ET
+BT /F3 8.2 Tf 58.00 452.00 Td (Driver scans QR 3: Confirms Clinic legally took ownership; Driver phone safely releases the custody lease.) Tj ET
+0.600 0.400 0.050 RG
+1.50 w
+135.00 442.00 m 460.00 442.00 l S
+460.00 442.00 m 453.00 446.00 l S
+460.00 442.00 m 453.00 438.00 l S
+0.990 0.950 0.950 rg
+50.00 310.00 495.00 85.00 re f
+0.850 0.300 0.300 RG
+0.75 w
+50.00 310.00 495.00 85.00 re S
+0.750 0.150 0.150 rg
+BT /F2 9.5 Tf 58.00 380.00 Td (What if the Driver Phone Battery Dies at Step 3? \(The Two Generals' Problem\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.2 Tf 58.00 366.00 Td (- What happens: Clinic shows QR 3, but the driver's phone dies or truck drives away before scanning it.) Tj ET
+BT /F1 8.2 Tf 58.00 354.00 Td (- Device States: Driver app says "Transfer Pending"; Clinic app says "Committed" \(Clinic already accepted the box\).) Tj ET
+BT /F1 8.2 Tf 58.00 342.00 Td (- Why this is NOT a disaster: In Step 2, the driver ALREADY signed their offer with an unforgeable digital signature.) Tj ET
+BT /F1 8.2 Tf 58.00 330.00 Td (- Automatic Reconciliation: When phones reconnect to internet later, the cloud sees the clinic's valid proof of driver intent) Tj ET
+BT /F1 8.2 Tf 58.00 318.00 Td (  and completes the transfer automatically, ensuring zero data loss and no human dispute!) Tj ET
+0.960 0.960 0.980 rg
+50.00 205.00 495.00 80.00 re f
+0.500 0.500 0.700 RG
+0.75 w
+50.00 205.00 495.00 80.00 re S
+0.250 0.200 0.550 rg
+BT /F2 9.5 Tf 58.00 272.00 Td (Handling Phone Clock Drift in Dead Zones \(Hardware Clock Skew\)) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 8.2 Tf 58.00 258.00 Td (- The Issue: Phones offline for weeks drift by minutes or hours because they cannot talk to internet time servers \(NTP\).) Tj ET
+BT /F1 8.2 Tf 58.00 246.00 Td (- Our Solution: We do NOT use clock timestamps to decide if a QR code is fresh. Instead, we use nonces \(random numbers\)) Tj ET
+BT /F1 8.2 Tf 58.00 234.00 Td (  and ledger block heights \(numbered order of transactions\). This ensures valid transfers never fail due to clock drift.) Tj ET
+BT /F1 8.2 Tf 58.00 220.00 Td (- Server Review: Skewed clocks \(+/- 30 days\) are simply flagged on the cloud dashboard for administrative audit.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 5130 >>
+stream
+0.080 0.200 0.380 rg
+0.00 833.89 595.28 8.00 re f
+0.850 0.880 0.920 RG
+0.50 w
+40.00 806.89 m 555.28 806.89 l S
+0.400 0.450 0.550 rg
+BT /F2 8 Tf 40.00 811.89 Td (COMP3025 FYP - Plain-English Guide to Offline Vaccine Custody Transfer) Tj ET
+BT /F1 8 Tf 445.28 811.89 Td (Supervisor: Dr Tan Chye Cheah) Tj ET
+40.00 40.00 m 555.28 40.00 l S
+BT /F1 8 Tf 40.00 28.00 Td (Abdurrahman Bin Milhan \(20590645\) - University of Nottingham Malaysia) Tj ET
+BT /F2 8 Tf 525.28 28.00 Td (Page 4) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 13 Tf 40.00 765.00 Td (5. Complete Glossary: Every Technical Term Explained in Parentheses) Tj ET
+0.080 0.200 0.380 RG
+0.75 w
+40.00 760.00 m 480.00 760.00 l S
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 735.00 Td (Single-Writer Custody Lease) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 722.00 Td (A distributed systems rule \(an agreed rule that at any second, only one person has the digital key to write logs for a box\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 702.00 Td (Ed25519 Digital Signature) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 689.00 Td (A modern mathematical signature \(an unforgeable digital stamp created with a private key proving no bytes were altered\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 669.00 Td (Nonce \(N_R\)) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 656.00 Td (A cryptographic random number \(stands for "Number used ONCE", generated on the spot so old screenshots cannot be reused\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 636.00 Td (Thermal Excursion \(2-8 deg C\)) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 623.00 Td (A temperature violation \(an event where vaccines spoil because they dropped below 2 deg C and froze, or rose above 8 deg C\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 603.00 Td (Append-Only Hash Chain) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 590.00 Td (A local ledger structure \(a digital notebook where old pages cannot be erased, and each line is cryptographically linked to the last\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 570.00 Td (CBOR & Base45 Encoding) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 557.00 Td (Compact data formats \(CBOR compresses data into tiny binary bytes, and Base45 turns bytes into fast-scanning QR letters\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 537.00 Td (Certificate Authority \(CA\)) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 524.00 Td (A trusted digital passport office \(the central server that checks a user's identity while online and gives them a certified digital ID\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 504.00 Td (PowerSync & Local SQLite) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 491.00 Td (Offline database & sync bridge \(SQLite is a database inside the phone; PowerSync uploads changes when signal returns\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 471.00 Td (Fork / Double-Transfer) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 458.00 Td (A digital fraud attempt \(the offline equivalent of spending the same dollar twice: transferring one box to two clinics offline\).) Tj ET
+0.080 0.250 0.500 rg
+BT /F2 9.5 Tf 40.00 438.00 Td (Hardware Clock Drift) Tj ET
+0.200 0.350 0.250 rg
+BT /F3 8.5 Tf 48.00 425.00 Td (Internal phone clock errors \(when phones offline for weeks drift by minutes; our system uses nonces so handovers never break\).) Tj ET
+0.080 0.200 0.380 rg
+BT /F2 11.5 Tf 40.00 400.00 Td (6. Supervisor Defense Cheat-Sheet \(How to Answer Dr. Tan in Plain English\)) Tj ET
+0.080 0.200 0.380 RG
+0.50 w
+40.00 396.00 m 460.00 396.00 l S
+0.080 0.250 0.500 rg
+BT /F2 8.5 Tf 40.00 382.00 Td (Q1: Why QR Codes over Bluetooth \(BLE\) or NFC?) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.8 Tf 48.00 370.00 Td (Answer: "Bluetooth pairs awkwardly between iOS and Android, and insulated metal cold boxes scramble radio signals. QR codes work instantly on every phone camera, provide visual proof between humans, and create a true optical air-gap.") Tj ET
+0.080 0.250 0.500 rg
+BT /F2 8.5 Tf 40.00 352.00 Td (Q2: Why not use a Blockchain like Ethereum?) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.8 Tf 48.00 340.00 Td (Answer: "Blockchain consensus requires network connectivity to talk between nodes, which is impossible in jungle dead zones. Blockchain mining also kills phone batteries. An append-only SQLite hash chain gives the same tamper-evidence locally.") Tj ET
+0.080 0.250 0.500 rg
+BT /F2 8.5 Tf 40.00 322.00 Td (Q3: Why no CRDTs \(Conflict-free Replicated Data Types\)?) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.8 Tf 48.00 310.00 Td (Answer: "CRDTs are for multiple people editing the same document. A physical box cannot be in two places at once. We use a Single-Writer Lease model, which eliminates write conflicts completely.") Tj ET
+0.080 0.250 0.500 rg
+BT /F2 8.5 Tf 40.00 292.00 Td (Q4: Are you building IoT hardware sensors?) Tj ET
+0.200 0.250 0.350 rg
+BT /F1 7.8 Tf 48.00 280.00 Td (Answer: "No, IoT hardware sensors are out of scope to prevent procurement delays. We simulate thermometers in software with 2-8 deg C rules and record provenance metadata so IoT sensors can be plugged in later.") Tj ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000439 00000 n 
+0000000591 00000 n 
+0000005656 00000 n 
+0000005808 00000 n 
+0000011540 00000 n 
+0000011694 00000 n 
+0000016860 00000 n 
+0000017014 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+22197
+%%EOF
