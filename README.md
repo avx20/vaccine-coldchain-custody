@@ -39,7 +39,11 @@ This project implements an **offline-first cryptographic custody verification sy
 │
 ├── simulator.html          # Interactive visual peer simulator for browser testing & camera scanning
 ├── package.json            # Root workspace scripts
-└── docs/                   # Academic proposal, system specifications, and diagrams
+└── docs/                   # Academic proposal, system guides, diagrams & scripts
+    ├── proposal/           # Official COMP3025 proposal & project plan
+    ├── guides/             # System architecture guides, laymans guides & glossaries
+    ├── diagrams/           # Handshake sequence flowcharts, vector diagrams & HTML assets
+    └── scripts/            # Python document generation and asset build scripts
 ```
 
 ---
