@@ -78,7 +78,8 @@ export function appendTransferBlock(
   toCustodianId: string,
   temperature: TemperatureReading,
   driverSignature: string,
-  clinicSignature?: string
+  clinicSignature?: string,
+  timestamp?: number
 ): CustodyBlock {
   const prevBlock = box.history[box.history.length - 1];
 
@@ -91,7 +92,7 @@ export function appendTransferBlock(
     temperature,
     driverSignature,
     clinicSignature,
-    timestamp: Math.floor(Date.now() / 1000),
+    timestamp: timestamp ?? Math.floor(Date.now() / 1000),
   };
 
   const newBlock: CustodyBlock = {

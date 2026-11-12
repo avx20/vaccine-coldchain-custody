@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ministry of Health • Vaccine Cold-Chain Central Cloud Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #151d30;
+      --border: #233152;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --success: #34d399;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .title-group h1 { font-size: 24px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; }
+    .title-group p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .badge-cloud { background: rgba(56, 189, 248, 0.15); color: var(--primary); border: 1px solid var(--primary); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 28px; font-weight: 800; color: #fff; margin-top: 8px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px; }
+
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .panel-title { font-size: 16px; font-weight: 700; color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 12px; color: var(--muted); font-size: 11px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    tr:hover { background: rgba(255,255,255,0.02); }
+
+    .status-badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .status-active { background: rgba(52, 211, 153, 0.15); color: var(--success); border: 1px solid var(--success); }
+    .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
+    .status-disputed { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+
+    .temp-pill { padding: 2px 6px; border-radius: 4px; font-weight: 700; font-family: monospace; font-size: 12px; }
+    .temp-safe { background: rgba(56, 189, 248, 0.15); color: var(--primary); }
+    .temp-bad { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+    .btn-action { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #fff; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-action:hover { background: rgba(255,255,255,0.15); }
+
+    .timeline { display: flex; flex-direction: column; gap: 12px; max-height: 480px; overflow-y: auto; padding-right: 6px; }
+    .timeline-item { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.5; border-left: 3px solid var(--primary); }
+    .timeline-item.dispute { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.05); }
+    .timeline-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+    .timeline-hash { font-family: monospace; font-size: 10px; color: var(--muted); word-break: break-all; margin-top: 4px; }
+
+    .sim-panel { background: #0f1627; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; margin-top: 24px; }
+    .sim-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .sim-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-sim { padding: 10px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s; }
+    .btn-sync { background: #0284c7; color: #fff; }
+    .btn-reconcile { background: #059669; color: #fff; }
+    .btn-fork { background: #dc2626; color: #fff; }
+    .btn-excursion { background: #d97706; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>🏥 Vaccine Cold-Chain Central Command</h1>
+        <p>University of Nottingham COMP3025 FYP • Supabase / PostgreSQL Verification Dashboard</p>
+      </div>
+      <div class="badge-cloud">⚡ Cloud Verification Engine Active</div>
+    </header>
+
+    <!-- KPI ROW -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Cartons Tracked</div>
+        <div class="kpi-value" id="kpiTotal">3</div>
+        <div class="kpi-sub">Total batch units registered</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active In Transit</div>
+        <div class="kpi-value" id="kpiTransit" style="color: var(--primary);">2</div>
+        <div class="kpi-sub">Held in cold truck custody</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Delivered to Clinics</div>
+        <div class="kpi-value" id="kpiDelivered" style="color: var(--success);">1</div>
+        <div class="kpi-sub">Custody lease transferred</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Temp Excursions</div>
+        <div class="kpi-value" id="kpiExcursions" style="color: var(--warning);">0</div>
+        <div class="kpi-sub">Outside 2.0°C - 8.0°C limit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Double-Transfer Disputes</div>
+        <div class="kpi-value" id="kpiDisputes" style="color: var(--danger);">0</div>
+        <div class="kpi-sub">Forks & signature failures</div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+      
+      <!-- CARTON TABLE -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📦 Monitored Vaccine Cartons</div>
+          <span style="font-size: 12px; color: var(--muted);">Live SQLite $\to$ Supabase Sync</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Carton ID</th>
+              <th>Vaccine Type</th>
+              <th>Current Custodian</th>
+              <th>Latest Temp</th>
+              <th>Lease Status</th>
+              <th>Audit Trail</th>
+            </tr>
+          </thead>
+          <tbody id="cartonTableBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AUDIT TIMELINE -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📜 Cryptographic Audit Trail</div>
+          <span style="font-size: 11px; color: var(--muted);" id="activeAuditBox">Select Carton</span>
+        </div>
+
+        <div class="timeline" id="auditTimeline">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIMULATION PLAYGROUND -->
+    <div class="sim-panel">
+      <div class="sim-title">🧪 Supervisor Demonstration Panel (Live Cloud Simulation)</div>
+      <p style="font-size: 12px; color: var(--muted);">Click any scenario to simulate real-world dead-zone reconnection events and watch the central cloud verify or reject them:</p>
+      
+      <div class="sim-buttons">
+        <button class="btn-sim btn-sync" onclick="simulateNormalSync()">
+          🔄 Simulate Normal Handover Sync (Kuching $\to$ Long Lamai)
+        </button>
+        <button class="btn-sim btn-reconcile" onclick="simulateTwoGeneralsReconciliation()">
+          🔋 Simulate Battery Death (Two Generals' Auto-Reconciliation)
+        </button>
+        <button class="btn-sim btn-fork" onclick="simulateDoubleTransferFork()">
+          🚨 Simulate Rogue Double-Transfer Fork Attack
+        </button>
+        <button class="btn-sim btn-excursion" onclick="simulateExcursionAlert()">
+          🌡️ Simulate Temperature Excursion (11.4°C Alert)
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const cartonData = [
+      {
+        id: "VAX-PEN-7788-MY",
+        type: "Pentavalent (DTP-HepB-Hib)",
+        batch: "MY-2026-X9",
+        custodian: "DRV-KUCHING-COLD-01",
+        temp: 4.2,
+        status: "ACTIVE",
+        history: [
+          {
+            height: 0,
+            from: "CENTRAL_DEPOT",
+            to: "DRV-KUCHING-COLD-01",
+            temp: 4.0,
+            hash: "3a9f...88b1 (Genesis Commit)",
+            note: "Carton inspected and loaded at Kuching Central Cold Depot."
+          }
+        ]
+      },
+      {
+        id: "VAX-BCG-1029-MY",
+        type: "BCG (Tuberculosis)",
+        batch: "MY-2026-B1",
+        custodian: "CLN-LAMAI-SARAWAK-01",
+        temp: 3.8,
+        status: "ACTIVE",
+        history: [
+          {
+            height: 0,
+            from: "CENTRAL_DEPOT",
+            to: "DRV-KUCHING-COLD-01",
+            temp: 4.0,
+            hash: "5c11...90a2 (Genesis)",
+            note: "Loaded at depot."
+          },
+          {
+            height: 1,
+            from: "DRV-KUCHING-COLD-01",
+            to: "CLN-LAMAI-SARAWAK-01",
+            temp: 3.8,
+            hash: "8e44...71d9 (Verified Ed25519)",
+            note: "3-Way optical handshake completed in dead zone. Custody transferred to Clinic."
+          }
+        ]
+      },
+      {
+        id: "VAX-MR-4402-MY",
+        type: "Measles-Rubella (MR)",
+        batch: "MY-2026-MR",
+        custodian: "DRV-KUCHING-COLD-01",
+        temp: 5.1,
+        status: "ACTIVE",
+        history: [
+          {
+            height: 0,
+            from: "CENTRAL_DEPOT",
+            to: "DRV-KUCHING-COLD-01",
+            temp: 4.5,
+            hash: "1b88...22e7 (Genesis)",
+            note: "Loaded into refrigerated truck."
+          }
+        ]
+      }
+    ];
+
+    let selectedBoxId = cartonData[0].id;
+
+    function renderDashboard() {
+      // Update KPIs
+      document.getElementById('kpiTotal').textContent = cartonData.length;
+      document.getElementById('kpiTransit').textContent = cartonData.filter(c => c.custodian.startsWith('DRV') && c.status !== 'DISPUTED').length;
+      document.getElementById('kpiDelivered').textContent = cartonData.filter(c => c.custodian.startsWith('CLN') && c.status !== 'DISPUTED').length;
+      document.getElementById('kpiExcursions').textContent = cartonData.filter(c => c.temp < 2.0 || c.temp > 8.0).length;
+      document.getElementById('kpiDisputes').textContent = cartonData.filter(c => c.status === 'DISPUTED').length;
+
+      // Render Table
+      const tbody = document.getElementById('cartonTableBody');
+      tbody.innerHTML = '';
+      cartonData.forEach(c => {
+        const tr = document.createElement('tr');
+        const statusClass = c.status === 'ACTIVE' ? 'status-active' : c.status === 'TRANSFER_PENDING' ? 'status-pending' : 'status-disputed';
+        const tempClass = (c.temp < 2.0 || c.temp > 8.0) ? 'temp-bad' : 'temp-safe';
+
+        tr.innerHTML = \`
+          <td><strong>\${c.id}</strong><div style="font-size: 11px; color: var(--muted);">\${c.batch}</div></td>
+          <td>\${c.type}</td>
+          <td><span style="font-family: monospace;">\${c.custodian}</span></td>
+          <td><span class="temp-pill \${tempClass}">\${c.temp.toFixed(1)}°C</span></td>
+          <td><span class="status-badge \${statusClass}">\${c.status}</span></td>
+          <td><button class="btn-action" onclick="selectCarton('\${c.id}')">View Ledger</button></td>
+        \`;
+        tbody.appendChild(tr);
+      });
+
+      renderAuditTrail();
+    }
+
+    function selectCarton(id) {
+      selectedBoxId = id;
+      renderAuditTrail();
+    }
+
+    function renderAuditTrail() {
+      const box = cartonData.find(c => c.id === selectedBoxId);
+      if (!box) return;
+
+      document.getElementById('activeAuditBox').textContent = box.id;
+      const timeline = document.getElementById('auditTimeline');
+      timeline.innerHTML = '';
+
+      box.history.forEach(h => {
+        const item = document.createElement('div');
+        item.className = 'timeline-item' + (h.isDispute ? ' dispute' : '');
+        item.innerHTML = \`
+          <div class="timeline-header">
+            <span>Block #\${h.height}: \${h.from} $\to$ \${h.to}</span>
+            <span style="color: \${(h.temp < 2.0 || h.temp > 8.0) ? 'var(--danger)' : 'var(--primary)'}">\${h.temp.toFixed(1)}°C</span>
+          </div>
+          <div>\${h.note}</div>
+          <div class="timeline-hash">Block Hash: \${h.hash}</div>
+        \`;
+        timeline.appendChild(item);
+      });
+    }
+
+    // SIMULATION ACTIONS
+    function simulateNormalSync() {
+      const box = cartonData.find(c => c.id === "VAX-PEN-7788-MY");
+      if (!box) return;
+      box.custodian = "CLN-LAMAI-SARAWAK-01";
+      box.status = "ACTIVE";
+      box.history.push({
+        height: 1,
+        from: "DRV-KUCHING-COLD-01",
+        to: "CLN-LAMAI-SARAWAK-01",
+        temp: 4.2,
+        hash: "e0f8...2602 (Ed25519 Verified)",
+        note: "Phone reconnected to 4G in Baram district. Offline handshake verified by central server."
+      });
+      renderDashboard();
+      alert("✅ Cloud Sync Success: Reconnected phone uploaded Block 1. Driver and Clinic cryptographic signatures validated!");
+    }
+
+    function simulateTwoGeneralsReconciliation() {
+      const box = cartonData.find(c => c.id === "VAX-MR-4402-MY");
+      if (!box) return;
+      box.status = "TRANSFER_PENDING";
+      renderDashboard();
+      
+      setTimeout(() => {
+        box.custodian = "CLN-BARAM-02";
+        box.status = "ACTIVE";
+        box.history.push({
+          height: 1,
+          from: "DRV-KUCHING-COLD-01",
+          to: "CLN-BARAM-02",
+          temp: 4.8,
+          hash: "7d21...49fa (Auto-Reconciled)",
+          note: "Driver phone died at Step 3. Clinic uploaded verified Step 2 proof. Central cloud resolved lease without human intervention."
+        });
+        renderDashboard();
+        alert("🔋 Two Generals' Auto-Reconciliation: Cloud matched Clinic's receipt proof against Driver's pending lease. Transferred safely!");
+      }, 700);
+    }
+
+    function simulateDoubleTransferFork() {
+      const box = cartonData.find(c => c.id === "VAX-PEN-7788-MY");
+      if (!box) return;
+      box.status = "DISPUTED";
+      box.history.push({
+        height: 1,
+        from: "DRV-KUCHING-COLD-01",
+        to: "ROGUE-CLINIC-99",
+        temp: 4.5,
+        hash: "cb53...f9aa (FORK VIOLATION)",
+        isDispute: true,
+        note: "🚨 CONFLICTING BLOCK: Driver attempted to sign over the same box to another clinic! Frozen as an active security dispute."
+      });
+      renderDashboard();
+      alert("🚨 FORK ALERT: Double-transfer detected! Carton locked to DISPUTED to stop fraud.");
+    }
+
+    function simulateExcursionAlert() {
+      const box = cartonData.find(c => c.id === "VAX-PEN-7788-MY");
+      if (!box) return;
+      box.temp = 11.4;
+      box.history.push({
+        height: box.history.length,
+        from: box.custodian,
+        to: box.custodian,
+        temp: 11.4,
+        isDispute: true,
+        hash: "99aa...ee11 (EXCURSION LOGGED)",
+        note: "⚠️ CRITICAL EXCURSION: Thermometer recorded 11.4°C (> 8.0°C). Incident logged for supervisor audit."
+      });
+      renderDashboard();
+      alert("⚠️ COLD-CHAIN BREAK ALERT: Vaccine carton temperature hit 11.4°C! Excursion logged.");
+    }
+
+    window.onload = renderDashboard;
+  </script>
+</body>
+</html>
