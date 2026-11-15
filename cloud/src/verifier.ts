@@ -185,8 +185,10 @@ export class CloudVerifier {
         }
       }
 
-      // 4. TEMPERATURE EXCURSION AUDIT (2.0C - 8.0C)
-      if (incomingBlock.temperature.celsius < 2.0 || incomingBlock.temperature.celsius > 8.0) {
+      // 4. TEMPERATURE EXCURSION AUDIT (Dynamic Range per Vaccine Profile)
+      const minTemp = boxRecord.minTempCelsius ?? 2.0;
+      const maxTemp = boxRecord.maxTempCelsius ?? 8.0;
+      if (incomingBlock.temperature.celsius < minTemp || incomingBlock.temperature.celsius > maxTemp) {
         result.excursionAlerts.push({
           boxId,
           tempCelsius: incomingBlock.temperature.celsius,
