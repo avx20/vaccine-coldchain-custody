@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-11-16T00:09:51.498Z",
+  "fuzzing": {
+    "totalRuns": 10000,
+    "passedValidRuns": 5000,
+    "caughtAttacks": 5000,
+    "falsePositiveRate": 0,
+    "falseNegativeRate": 0
+  },
+  "payloadSizes": {
+    "step1": {
+      "rawJsonBytes": 181,
+      "cborBase45Chars": 164,
+      "reductionPercent": 9.4
+    },
+    "step2": {
+      "rawJsonBytes": 515,
+      "cborBase45Chars": 479,
+      "reductionPercent": 7
+    },
+    "step3": {
+      "rawJsonBytes": 344,
+      "cborBase45Chars": 324,
+      "reductionPercent": 5.8
+    }
+  },
+  "latencyMs": {
+    "keyGenAvgMs": 0.051,
+    "step1GenAvgMs": 0.004,
+    "step2SignAvgMs": 0.064,
+    "step3VerifyAndSignAvgMs": 0.143,
+    "step4ReceiptVerifyAvgMs": 0.084,
+    "totalHandshakeCpuAvgMs": 0.295
+  },
+  "clockSkew": {
+    "testedOffsetsDays": [
+      -30,
+      -14,
+      -7,
+      -1,
+      0,
+      1,
+      7,
+      14,
+      30
+    ],
+    "allPassed": true
+  }
+}

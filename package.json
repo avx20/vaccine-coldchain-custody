@@ -8,6 +8,8 @@
     "build": "npm --prefix protocol run build",
     "peer": "npm --prefix protocol run peer",
     "dashboard": "open cloud/dashboard/index.html",
+    "benchmark": "node ./protocol/node_modules/.bin/tsx evaluation/benchmark.ts",
+    "report": "open evaluation/report.html",
     "mobile": "npm --prefix mobile start",
     "mobile:ios": "npm --prefix mobile run ios",
     "mobile:android": "npm --prefix mobile run android",
